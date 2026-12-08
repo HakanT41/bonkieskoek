@@ -126,3 +126,22 @@ export const instaFeed = [
   { img: '/img/insta/cinnamon-drink.jpg', alt: 'Cinnamon Bun Drink wordt ingeschonken', url: ig('DgQIouGBFGd') },
   { img: '/img/insta/winkel-deur.jpg', alt: 'De voordeur van de winkel aan de Vuurplaat', url: ig('DYwkVquMaNv') },
 ];
+
+// Public Google Maps listing (checked 8 Dec 2026). Short excerpts only, as written by the reviewer.
+export const google = {
+  rating: '4,9',
+  count: 39,
+  url: 'https://www.google.com/maps/place/Bonkieskoek/@51.9046793,4.503122,17z/data=!4m8!3m7!1s0x47c43535abc4e0af:0xcdf9a92c9d473f17!8m2!3d51.9046793!4d4.503122!9m1!1b1',
+  reviews: [
+    { name: 'Saida', text: 'Superrrrrr lekkere, luchtige cake. … De Surinaamse stijl matcha is ook écht heerlijk.' },
+    { name: 'Charissa L.', text: 'Wat waren ze heerlijk luchtig! … alles smaakte nog ontzettend vers.' },
+    { name: 'Steef H.', text: 'Nice cake and coffee. New place in Zuid, would recommend. Super friendly staff too!!' },
+    { name: 'Muge', text: '… very fresh and tasty. The employee was also very welcoming.' },
+  ],
+};
+
+// Christmas orders (Instagram, 27 Nov 2026).
+export const xmas = {
+  deadline: '2026-12-10T23:59:00+01:00',
+  pickupDays: '24, 25 of 26 december',
+};

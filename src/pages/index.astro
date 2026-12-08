@@ -1,7 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, cakes, menu, news, instaFeed } from '../data/site';
+import { site, cakes, menu, news, instaFeed, google, xmas } from '../data/site';
 const hero = cakes.find((c) => c.name.includes('Dubai'))!;
+const showXmas = new Date() < new Date('2026-12-27');
+const ticker = ["Oma's recept", '100% Halal', 'Vers gebakken', 'Eksi Kuku', 'Sinds 2021', 'Rotterdam-Zuid', 'Matcha & koffie', 'Bojo van cassave'];
+const facts = [
+  { icon: '👵🏾', title: "Oma's recept", text: 'Traditionele Surinaamse Eksi Kuku, gemaakt zoals zij dat altijd deed.' },
+  { icon: '☪️', title: '100% Halal', text: 'Alles op ons menu is 100% halal.' },
+  { icon: '⭐', title: `${google.rating} op Google`, text: `Gemiddeld ${google.rating} sterren uit ${google.count} reviews.` },
+  { icon: '📍', title: 'Eigen winkel', text: 'Kom proeven aan de Vuurplaat in Rotterdam-Zuid.' },
+];
+const steps = [
+  { n: '1', title: 'Kies je cake', text: 'Naturel, kaneel, Bojo, Dubai of een van onze andere smaken.' },
+  { n: '2', title: 'Bestel', text: 'Online via onze webshop, of in de winkel met onze nieuwe bestelkaarten.' },
+  { n: '3', title: 'Ophalen & genieten', text: 'Haal je cake op aan de Vuurplaat 477 en maak je feesttafel compleet.' },
+];
 ---
 <Base>
   <!-- HERO -->
@@ -22,6 +35,47 @@ const hero = cakes.find((c) => c.name.includes('Dubai'))!;
       </div>
     </section>
   </div>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {[0, 1].map(() => ticker.map((t) => <span>{t}<i>✦</i></span>))}
+    </div>
+  </div>
+
+  <!-- FACTS -->
+  <div class="wrap facts">
+    {facts.map((f) => (
+      <div class="fact">
+        <span class="fact-icon">{f.icon}</span>
+        <h3>{f.title}</h3>
+        <p>{f.text}</p>
+      </div>
+    ))}
+  </div>
+
+  <!-- XMAS -->
+  {showXmas && (
+    <div class="wrap">
+      <section class="xmas">
+        <div>
+          <p class="eyebrow light">Kerstbestellingen zijn geopend</p>
+          <h2 class="script">Maak je feestdagen compleet</h2>
+          <p>Verras familie en vrienden met een Surinaamse cake van Bonkieskoek. Bestel uiterlijk <strong>10 december</strong> en haal je cake op <strong>{xmas.pickupDays}</strong>. Wees er op tijd bij, want vol = vol!</p>
+          <a class="btn light" href={site.shopUrl}>Bestel je kerstcake</a>
+        </div>
+        <div class="countdown" data-deadline={xmas.deadline}>
+          <p class="eyebrow light">Nog</p>
+          <div class="cd-row">
+            <div><span data-u="d">–</span><small>dagen</small></div>
+            <div><span data-u="h">–</span><small>uur</small></div>
+            <div><span data-u="m">–</span><small>min</small></div>
+          </div>
+          <p class="cd-note">om te bestellen</p>
+        </div>
+      </section>
+    </div>
+  )}
 
   <!-- FEATURED -->
   <section class="featured">
@@ -47,6 +101,30 @@ const hero = cakes.find((c) => c.name.includes('Dubai'))!;
     </div>
   </section>
 
+  <!-- EKSI KUKU + HOW TO ORDER -->
+  <section class="explain">
+    <div class="wrap explain-grid">
+      <div class="what">
+        <p class="eyebrow">Wat is</p>
+        <h2 class="script">Eksi Kuku?</h2>
+        <p><strong>Eksi</strong> betekent ei, <strong>kuku</strong> betekent cake. Eksi Kuku is de klassieke Surinaamse eiercake: luchtig, boterig en perfect bij een kop koffie of op een feesttafel.</p>
+        <p>Wij bakken hem volgens oma's recept, in de traditionele smaken naturel en kaneel, en in eigen creaties zoals de Groovy Green, Red Coconut en de Dubai cake. En dan is er nog de <strong>Bojo</strong>: een Surinaamse cake van cassave.</p>
+      </div>
+      <div class="how">
+        <p class="eyebrow">Zo bestel je</p>
+        <ol class="steps">
+          {steps.map((s) => (
+            <li>
+              <span class="step-n">{s.n}</span>
+              <div><h3>{s.title}</h3><p>{s.text}</p></div>
+            </li>
+          ))}
+        </ol>
+        <a class="btn" href={site.shopUrl}>Naar de webshop</a>
+      </div>
+    </div>
+  </section>
+
   <div class="stripes" aria-hidden="true"></div>
 
   <!-- STORY -->
@@ -67,6 +145,27 @@ const hero = cakes.find((c) => c.name.includes('Dubai'))!;
         <p>Achter Bonkieskoek staan <strong>Malik Bakboord</strong> en <strong>Damian Mollis</strong>. Malik is de bakker: naast de traditionele naturel en kaneel koek bedacht hij alle andere smaken. Damian zorgt dat zakelijk alles klopt. Hun missie? Eksi Kuku net zo bekend maken als appeltaart of red velvet.</p>
         <p>Op 30 mei 2026 openden we onze eerste eigen winkel aan de Vuurplaat in Rotterdam. Naast onze cakes maken we daar huisgemaakte matcha's, koffie en andere lekkernijen. Of je nu iets zoekt voor een speciale gelegenheid, een feestje of gewoon jezelf wilt verwennen: er is altijd wel iets lekkers te vinden.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews">
+    <div class="wrap">
+      <div class="section-title">
+        <p class="eyebrow">Wat klanten zeggen</p>
+        <span class="script">{google.rating} sterren</span>
+        <p>Gemiddeld {google.rating} uit 5 op basis van {google.count} Google-reviews.</p>
+      </div>
+      <div class="review-grid">
+        {google.reviews.map((r) => (
+          <figure class="review">
+            <div class="stars" aria-label="5 sterren">★★★★★</div>
+            <blockquote>“{r.text}”</blockquote>
+            <figcaption>{r.name} <span>· via Google</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="center"><a class="btn ghost" href={google.url} target="_blank" rel="noopener">Alle reviews op Google</a></p>
     </div>
   </section>
 
@@ -195,6 +294,53 @@ const hero = cakes.find((c) => c.name.includes('Dubai'))!;
   .news-card h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--red); font-weight: 500; }
   .news-card p { color: var(--ink-soft); font-size: .97rem; }
 
+  .ticker { background: var(--red); color: #fff; overflow: hidden; margin-top: 28px; padding: 14px 0; }
+  .ticker-track { display: flex; width: max-content; animation: tick 40s linear infinite; }
+  .ticker span { font-family: var(--display); text-transform: uppercase; letter-spacing: .14em; font-size: 1.1rem; white-space: nowrap; padding: 0 22px; }
+  .ticker i { font-style: normal; margin-left: 44px; opacity: .7; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 56px 0 8px; text-align: center; }
+  .fact-icon { font-size: 2rem; display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--cream); border: 2px dashed var(--red); }
+  .fact h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-weight: 500; font-size: 1.05rem; margin-top: 14px; }
+  .fact p { color: var(--ink-soft); font-size: .95rem; margin: 4px auto 0; max-width: 230px; }
+
+  .xmas {
+    margin-top: 56px; padding: 48px 56px; border-radius: var(--radius); color: #fff;
+    background: radial-gradient(circle at 85% 20%, #d9532f 0, transparent 45%), var(--red);
+    display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: center;
+  }
+  .xmas h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); color: #fff; margin: 4px 0 12px; }
+  .xmas p { opacity: .95; }
+  .eyebrow.light { color: #ffe1c7; }
+  .btn.light { background: var(--paper); color: var(--red); border-color: var(--paper); margin-top: 10px; }
+  .btn.light:hover { background: var(--cream); }
+  .countdown { background: #ffffff1a; border: 2px dashed #ffffff66; border-radius: var(--radius); padding: 28px; text-align: center; }
+  .cd-row { display: flex; justify-content: center; gap: 18px; margin: 8px 0; }
+  .cd-row div { display: grid; }
+  .cd-row span { font-family: var(--display); font-size: 3rem; line-height: 1; font-weight: 600; }
+  .cd-row small { text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; opacity: .85; }
+  .cd-note { margin: 0; font-family: var(--display); text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; }
+
+  .explain { padding-top: 40px; }
+  .explain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .what, .how { background: var(--cream); border-radius: var(--radius); padding: 44px; }
+  .what h2 { font-size: clamp(2.6rem, 5vw, 3.6rem); margin-bottom: 12px; }
+  .what p { color: var(--ink-soft); }
+  .steps { list-style: none; padding: 0; margin: 12px 0 28px; display: grid; gap: 22px; }
+  .steps li { display: flex; gap: 18px; align-items: flex-start; }
+  .step-n { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-family: var(--script); font-size: 1.8rem; }
+  .steps h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; font-weight: 500; font-size: 1.1rem; }
+  .steps p { margin: 2px 0 0; color: var(--ink-soft); font-size: .97rem; }
+
+  .review-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .review { margin: 0; background: var(--cream); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
+  .stars { color: #e0a100; letter-spacing: .15em; font-size: 1.1rem; }
+  .review blockquote { margin: 12px 0 18px; font-size: 1.05rem; line-height: 1.5; flex: 1; }
+  .review figcaption { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-size: .9rem; }
+  .review figcaption span { color: var(--ink-soft); text-transform: none; letter-spacing: 0; font-family: var(--body); }
+
   .insta { padding-top: 40px; }
   .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
   .insta-grid img { aspect-ratio: 9 / 14; object-fit: cover; object-position: top; border-radius: 14px; width: 100%; transition: opacity .2s; }
@@ -240,9 +386,34 @@ const hero = cakes.find((c) => c.name.includes('Dubai'))!;
     .story-photo .story-badge { right: -16px; bottom: -24px; width: 120px; height: 120px; }
     .story-photo .year { font-size: 2.4rem; }
     .news-grid { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr 1fr; gap: 28px 16px; padding-top: 40px; }
+    .xmas { grid-template-columns: 1fr; padding: 36px 24px; }
+    .explain-grid { grid-template-columns: 1fr; gap: 24px; }
+    .what, .how { padding: 32px 24px; }
+    .review-grid { grid-template-columns: 1fr 1fr; }
     .insta-grid { grid-template-columns: repeat(3, 1fr); }
     .teaser-grid { grid-template-columns: 1fr 1fr; }
     .visit-card > div { padding: 32px 24px; }
   }
-  @media (max-width: 520px) { .teaser-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .teaser-grid, .review-grid { grid-template-columns: 1fr; } }
 </style>
+
+<script>
+  const el = document.querySelector<HTMLElement>('.countdown');
+  if (el) {
+    const end = new Date(el.dataset.deadline!).getTime();
+    const tick = () => {
+      const ms = end - Date.now();
+      if (ms <= 0) {
+        el.innerHTML = '<p class="cd-note">Bestellen voor kerst is gesloten. Kom langs in de winkel!</p>';
+        return;
+      }
+      const set = (u: string, v: number) => { const s = el.querySelector(`[data-u="${u}"]`); if (s) s.textContent = String(v); };
+      set('d', Math.floor(ms / 864e5));
+      set('h', Math.floor((ms / 36e5) % 24));
+      set('m', Math.floor((ms / 6e4) % 60));
+    };
+    tick();
+    setInterval(tick, 30000);
+  }
+</script>
