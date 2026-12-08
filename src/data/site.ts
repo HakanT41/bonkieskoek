@@ -158,3 +158,15 @@ export const xmas = {
   deadline: '2026-12-10T23:59:00+01:00',
   pickupDays: '24, 25 of 26 december',
 };
+
+// Ordering rules, mirrored from the current bonkieskoek.nl checkout (8 Dec 2026):
+// pickup only, Mollie (iDEAL | Wero + card), closed Mon/Tue, 15-minute pickup slots.
+export const ordering = {
+  minDaysAhead: 2, // current site blocks today–11 Dec by hand; confirm with Bonkieskoek
+  closedWeekdays: [1, 2], // Mon, Tue
+  closedDates: ['2027-01-01'],
+  slots: { weekday: ['11:00', '19:00'], sunday: ['12:00', '18:00'] }, // pickup window per day
+  slotMinutes: 15,
+  payment: ['iDEAL | Wero', 'Kaart'],
+  termsUrl: 'https://www.bonkieskoek.nl/algemene-voorwarden/',
+};

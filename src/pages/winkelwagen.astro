@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import { site, ordering } from '../data/site';
 ---
 <Base title="Winkelwagen" description="Je winkelwagen bij Bonkieskoek.">
   <div class="wrap page">
@@ -22,18 +22,33 @@ import { site } from '../data/site';
         <div class="sum"><span>Subtotaal</span><b id="total">€ 0,00</b></div>
         <p class="pickup-note">📍 Afhalen in de winkel: {site.address}</p>
 
-        <label>Naam<input name="name" autocomplete="name" required /></label>
+        <div class="two">
+          <label>Voornaam<input name="first" autocomplete="given-name" required /></label>
+          <label>Achternaam<input name="last" autocomplete="family-name" required /></label>
+        </div>
         <label>E-mail<input name="email" type="email" autocomplete="email" required /></label>
         <label>Telefoon<input name="phone" type="tel" autocomplete="tel" required /></label>
-        <label>Afhaaldag
-          <input name="date" type="date" required />
-          <small>We zijn open woensdag t/m zondag. Kies een dag minimaal 2 dagen vooruit.</small>
-        </label>
-        <label>Opmerking <span class="opt">(optioneel)</span><textarea name="note" rows="3"></textarea></label>
+        <div class="two">
+          <label>Afhaaldatum<input name="date" type="date" required /></label>
+          <label>Tijdslot
+            <select name="slot" required disabled><option value="">Kies eerst een datum</option></select>
+          </label>
+        </div>
+        <small class="hint">Open wo – za 10.00 – 19.00 en zo 12.00 – 18.00. Bestel minimaal {ordering.minDaysAhead} dagen vooruit.</small>
+        <label>Opmerking <span class="opt">(optioneel)</span><textarea name="note" rows="2"></textarea></label>
+
+        <fieldset class="pay">
+          <legend>Betaalmethode</legend>
+          {ordering.payment.map((p, i) => (
+            <label class="radio"><input type="radio" name="pay" value={p} checked={i === 0} /> {p}</label>
+          ))}
+        </fieldset>
+        <label class="check"><input type="checkbox" name="newsletter" /> Schrijf me in voor de nieuwsbrief</label>
+        <label class="check"><input type="checkbox" name="terms" required /> <span>Ik ga akkoord met de <a href={ordering.termsUrl} target="_blank" rel="noopener">algemene voorwaarden</a></span></label>
         <p class="error" id="error" role="alert" hidden></p>
 
         <button class="btn" type="submit">Bestelling plaatsen</button>
-        <p class="pay-note">Betalen via iDEAL wordt gekoppeld zodra het betaalaccount van Bonkieskoek klaar is.</p>
+        <p class="pay-note">Testversie: de betaling (Mollie) is nog niet gekoppeld.</p>
       </form>
     </div>
 
@@ -45,6 +60,7 @@ import { site } from '../data/site';
       <a class="btn" href="/">Terug naar home</a>
     </div>
   </div>
+  <script id="rules" type="application/json" set:html={JSON.stringify(ordering)}></script>
 </Base>
 
 <script>
@@ -88,31 +104,64 @@ import { site } from '../data/site';
   });
   window.addEventListener('cart:change', render);
 
-  // Pickup date: earliest = 2 days from today
+  // Pickup date + time slot rules (see `ordering` in site.ts)
+  const rules = JSON.parse(document.getElementById('rules')!.textContent!);
   const dateInput = document.querySelector<HTMLInputElement>('input[name=date]')!;
+  const slotSelect = document.querySelector<HTMLSelectElement>('select[name=slot]')!;
+  const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const min = new Date();
-  min.setDate(min.getDate() + 2);
-  dateInput.min = min.toISOString().slice(0, 10);
+  min.setDate(min.getDate() + rules.minDaysAhead);
+  dateInput.min = iso(min);
+
+  const dateProblem = (value: string) => {
+    if (!value) return 'Kies een afhaaldatum.';
+    const d = new Date(value + 'T12:00');
+    if (value < dateInput.min) return `Kies een afhaaldatum minimaal ${rules.minDaysAhead} dagen vooruit.`;
+    if (rules.closedWeekdays.includes(d.getDay())) return 'Op maandag en dinsdag zijn we gesloten. Kies een andere dag.';
+    if (rules.closedDates.includes(value)) return 'Op deze dag zijn we gesloten. Kies een andere dag.';
+    return '';
+  };
+  const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+  const toTime = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+  dateInput.addEventListener('change', () => {
+    const problem = dateProblem(dateInput.value);
+    $('error').textContent = problem;
+    $('error').hidden = !problem;
+    slotSelect.disabled = !!problem;
+    if (problem) {
+      slotSelect.innerHTML = '<option value="">Kies eerst een datum</option>';
+      return;
+    }
+    const sunday = new Date(dateInput.value + 'T12:00').getDay() === 0;
+    const [from, to] = (sunday ? rules.slots.sunday : rules.slots.weekday).map(toMin);
+    const opts = ['<option value="">Kies een tijdslot</option>'];
+    for (let m = from; m + rules.slotMinutes <= to; m += rules.slotMinutes) {
+      const label = `${toTime(m)} – ${toTime(m + rules.slotMinutes)}`;
+      opts.push(`<option>${label}</option>`);
+    }
+    slotSelect.innerHTML = opts.join('');
+  });
 
   const form = $('checkout') as HTMLFormElement;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const err = $('error');
     const data = new FormData(form);
-    const missing = ['name', 'email', 'phone', 'date'].filter((k) => !String(data.get(k) || '').trim());
+    const missing = ['first', 'last', 'email', 'phone', 'date', 'slot'].filter((k) => !String(data.get(k) || '').trim());
     let msg = missing.length ? 'Vul alle verplichte velden in.' : '';
     const email = String(data.get('email'));
     if (!msg && !/^\S+@\S+\.\S+$/.test(email)) msg = 'Vul een geldig e-mailadres in.';
-    const date = new Date(String(data.get('date')) + 'T12:00');
-    if (!msg && date < new Date(dateInput.min + 'T00:00')) msg = 'Kies een afhaaldag minimaal 2 dagen vooruit.';
-    if (!msg && (date.getDay() === 1 || date.getDay() === 2)) msg = 'Op maandag en dinsdag zijn we gesloten. Kies een andere dag.';
+    if (!msg) msg = dateProblem(String(data.get('date')));
+    if (!msg && !data.get('terms')) msg = 'Ga akkoord met de algemene voorwaarden om te bestellen.';
     err.textContent = msg;
     err.hidden = !msg;
     if (msg) return;
 
     const items = getCart();
+    const date = new Date(String(data.get('date')) + 'T12:00');
     const day = date.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
-    $('done-text').textContent = `${data.get('name')}, je bestelling van ${euro(total(items))} staat klaar op ${day} in onze winkel.`;
+    $('done-text').textContent = `${data.get('first')}, je bestelling van ${euro(total(items))} staat klaar op ${day} tussen ${String(data.get('slot')).replace(' – ', ' en ')} in onze winkel. Betaalmethode: ${data.get('pay')}.`;
     $('done-lines').innerHTML = items.map((i) => `<li>${i.qty}× ${esc(i.name)} <small>(${esc(optText(i))})</small></li>`).join('');
     clearCart();
     $('filled').hidden = true;
@@ -149,6 +198,17 @@ import { site } from '../data/site';
   label { display: grid; gap: 4px; font-weight: 600; font-size: .95rem; }
   label small { font-weight: 400; color: var(--ink-soft); }
   .opt { font-weight: 400; color: var(--ink-soft); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hint { color: var(--ink-soft); margin-top: -6px; }
+  select { font: inherit; font-weight: 400; padding: 10px 12px; border: 2px solid var(--cream-deep); border-radius: 10px; background: var(--paper); color: var(--ink); }
+  select:disabled { opacity: .6; }
+  .pay { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 8px; }
+  .pay legend { font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
+  .radio, .check { display: flex; gap: 10px; align-items: center; font-weight: 400; }
+  .radio { background: var(--paper); border: 2px solid var(--cream-deep); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .radio:has(input:checked) { border-color: var(--red); }
+  .radio input, .check input { width: 18px; height: 18px; accent-color: var(--red); padding: 0; }
+  .check a { color: var(--red); }
   input, textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 2px solid var(--cream-deep); border-radius: 10px; background: var(--paper); color: var(--ink); }
   input:focus, textarea:focus { outline: none; border-color: var(--red); }
   .checkout .btn { cursor: pointer; font-size: 1rem; }
