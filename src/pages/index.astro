@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, cakes, menu } from '../data/site';
+import { site, cakes, menu, news, instaFeed } from '../data/site';
 const hero = cakes.find((c) => c.name.includes('Dubai'))!;
 ---
 <Base>
@@ -52,17 +52,42 @@ const hero = cakes.find((c) => c.name.includes('Dubai'))!;
   <!-- STORY -->
   <section class="story" id="verhaal">
     <div class="wrap story-inner">
-      <div class="story-badge">
-        <span class="eyebrow">Sinds</span>
-        <span class="year">2021</span>
-        <span class="eyebrow">Rotterdam</span>
+      <div class="story-photo">
+        <img src="/img/insta/opening.jpg" alt="Malik en Damian bij de opening van de eerste Bonkieskoek-winkel" loading="lazy" />
+        <div class="story-badge">
+          <span class="eyebrow">Sinds</span>
+          <span class="year">2021</span>
+          <span class="eyebrow">Rotterdam</span>
+        </div>
       </div>
       <div>
         <p class="eyebrow">Ons verhaal</p>
         <h2 class="script">Waar traditie en gezelligheid samenkomen</h2>
         <p>Het begon allemaal begin 2021, toen wij het traditionele recept voor oma's Eksi Kuku ontvingen. Een authentieke Surinaamse lekkernij, gemaakt zoals zij dat altijd deed. Wat begon met het bakken van Eksi Kuku's, is inmiddels uitgegroeid tot veel meer dan dat.</p>
-        <p>Vandaag de dag bieden wij een gevarieerd assortiment aan met verschillende zoetigheden en drankjes. Naast onze Eksi Kuku's maken wij ook huisgemaakte matcha's en andere lekkernijen. Ook ben je welkom in onze zaak voor een goede kop koffie, thee of iets lekkers in een gezellige sfeer.</p>
-        <p>Of je nu iets zoekt voor een speciale gelegenheid, een feestje of gewoon jezelf wilt verwennen — er is altijd wel iets lekkers te vinden.</p>
+        <p>Achter Bonkieskoek staan <strong>Malik Bakboord</strong> en <strong>Damian Mollis</strong>. Malik is de bakker: naast de traditionele naturel en kaneel koek bedacht hij alle andere smaken. Damian zorgt dat zakelijk alles klopt. Hun missie? Eksi Kuku net zo bekend maken als appeltaart of red velvet.</p>
+        <p>Op 30 mei 2026 openden we onze eerste eigen winkel aan de Vuurplaat in Rotterdam. Naast onze cakes maken we daar huisgemaakte matcha's, koffie en andere lekkernijen. Of je nu iets zoekt voor een speciale gelegenheid, een feestje of gewoon jezelf wilt verwennen: er is altijd wel iets lekkers te vinden.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="news">
+    <div class="wrap">
+      <div class="section-title">
+        <p class="eyebrow">Vers van de pers</p>
+        <span class="script">Nieuw bij Bonkieskoek</span>
+      </div>
+      <div class="news-grid">
+        {news.map((n) => (
+          <a class="news-card" href={n.url} target="_blank" rel="noopener">
+            <img src={n.img} alt={n.title} loading="lazy" />
+            <div>
+              <h3>{n.title}</h3>
+              <p>{n.text}</p>
+              <span class="card-cta">Bekijk op Instagram →</span>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -102,7 +127,24 @@ const hero = cakes.find((c) => c.name.includes('Dubai'))!;
           <a class="btn ghost" href="/contact">Contact</a>
         </div>
       </div>
-      <img src={cakes[3].img} alt={cakes[3].name} loading="lazy" />
+      <img class="visit-img" src="/img/insta/winkel.jpg" alt="De toonbank in de Bonkieskoek-winkel" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="insta">
+    <div class="wrap">
+      <div class="section-title">
+        <p class="eyebrow">{site.instagram.followers} volgers</p>
+        <span class="script">Volg {site.instagram.handle}</span>
+        <p>Nieuwe smaken, acties en een kijkje achter de schermen.</p>
+      </div>
+      <div class="insta-grid">
+        {instaFeed.map((p) => (
+          <a href={p.url} target="_blank" rel="noopener"><img src={p.img} alt={p.alt} loading="lazy" /></a>
+        ))}
+      </div>
+      <p class="center"><a class="btn" href={site.instagram.url} target="_blank" rel="noopener">Volg ons op Instagram</a></p>
     </div>
   </section>
 </Base>
@@ -138,7 +180,27 @@ const hero = cakes.find((c) => c.name.includes('Dubai'))!;
   .card-cta { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-size: .9rem; }
 
   .story { background: var(--cream); }
-  .story-inner { display: grid; grid-template-columns: 260px 1fr; gap: 64px; align-items: center; max-width: 1000px; }
+  .story-inner { display: grid; grid-template-columns: 340px 1fr; gap: 72px; align-items: center; max-width: 1060px; }
+  .story-photo { position: relative; }
+  .story-photo img { border-radius: var(--radius); aspect-ratio: 4 / 5; object-fit: cover; object-position: top; width: 100%; }
+  .story-photo .story-badge { position: absolute; right: -40px; bottom: -40px; width: 150px; height: 150px; }
+  .story-photo .year { font-size: 3rem; }
+  .story-photo .eyebrow { font-size: .8rem; }
+
+  .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .news-card { text-decoration: none; background: var(--cream); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s; }
+  .news-card:hover { transform: translateY(-4px); }
+  .news-card img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; width: 100%; }
+  .news-card div { padding: 24px 26px 28px; }
+  .news-card h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--red); font-weight: 500; }
+  .news-card p { color: var(--ink-soft); font-size: .97rem; }
+
+  .insta { padding-top: 40px; }
+  .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .insta-grid img { aspect-ratio: 9 / 14; object-fit: cover; object-position: top; border-radius: 14px; width: 100%; transition: opacity .2s; }
+  .insta-grid a:hover img { opacity: .85; }
+  .center { text-align: center; margin-top: 32px; }
+  .visit-img { object-position: top; }
   .story h2 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 6px 0 18px; }
   .story p { color: var(--ink-soft); }
   .story-badge {
@@ -174,7 +236,11 @@ const hero = cakes.find((c) => c.name.includes('Dubai'))!;
     .hero-copy { padding: 40px 24px; }
     .hero-img { height: 320px; }
     .story-inner { grid-template-columns: 1fr; gap: 32px; justify-items: center; }
-    .story-badge { width: 180px; height: 180px; }
+    .story-photo { max-width: 320px; }
+    .story-photo .story-badge { right: -16px; bottom: -24px; width: 120px; height: 120px; }
+    .story-photo .year { font-size: 2.4rem; }
+    .news-grid { grid-template-columns: 1fr; }
+    .insta-grid { grid-template-columns: repeat(3, 1fr); }
     .teaser-grid { grid-template-columns: 1fr 1fr; }
     .visit-card > div { padding: 32px 24px; }
   }

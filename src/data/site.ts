@@ -1,11 +1,10 @@
-// All content taken from bonkieskoek.nl (Dec 2026).
-// Images are still hotlinked from the current site; move them into /public before launch.
+// Content from bonkieskoek.nl and instagram.com/bonkieskoek (Dec 2026).
 
 export const site = {
   name: 'Bonkieskoek',
   tagline: 'voor als je een keer iets anders zoekt',
-  announcement: 'Bestel jouw favoriete cake op tijd voor de feestdagen. Wees er snel bij, want vol = vol!',
-  logo: 'https://www.bonkieskoek.nl/wp-content/uploads/elementor/thumbs/236CB36C-309A-4747-95E1-DC73646936D9-removebg-preview-rnsu75rp0prb6irsgcptrrx9yhm3fcmi7a352n1o8w.png',
+  announcement: 'Kerstbestellingen zijn geopend! Bestel uiterlijk 10 december voor 24, 25 of 26 december. Vol = vol!',
+  logo: '/img/logo.png',
   shopUrl: 'https://www.bonkieskoek.nl/shop/',
   email: 'info@bonkieskoek.nl',
   phone: '0648809986',
@@ -18,13 +17,14 @@ export const site = {
     { days: 'Zo', time: '12.00 – 18.00' },
   ],
   socials: [
-    { name: 'Instagram', url: 'https://www.instagram.com/bonkieskoek' },
+    { name: 'Instagram', url: 'https://www.instagram.com/bonkieskoek/' },
     { name: 'Facebook', url: 'https://www.facebook.com/Bonkieskoek/' },
     { name: 'TikTok', url: 'https://www.tiktok.com/@bonkieskoek' },
   ],
+  instagram: { handle: '@bonkieskoek', url: 'https://www.instagram.com/bonkieskoek/', followers: '4.600+' },
 };
 
-const img = (n: number) => `https://www.bonkieskoek.nl/wp-content/uploads/2026/01/BonkiesCakes-${n}.jpg`;
+const img = (n: number) => `/img/cakes/cake-${n}.jpg`;
 const shop = (slug: string) => `https://www.bonkieskoek.nl/shop/eksi-kuku/${slug}/`;
 
 export const cakes = [
@@ -37,7 +37,7 @@ export const cakes = [
   { name: 'Mango Cake', price: '€ 30 – € 35', img: img(663), url: shop('mango-cake') },
   { name: 'Snowman Cake', price: '€ 35 – € 40', img: img(650), url: shop('snowman-cake'), tag: 'Feestdagen' },
   { name: 'Chocolate Cake', price: '€ 35 – € 40', img: img(644), url: shop('chocolate-cake') },
-  { name: 'Bojo', price: '€ 40 – € 45', img: img(734), url: shop('bojo') },
+  { name: 'Bojo', price: '€ 40 – € 45', img: img(734), url: shop('bojo'), tag: 'Van cassave' },
 ];
 
 export type MenuItem = { name: string; price: string; note?: string };
@@ -92,4 +92,37 @@ export const menu: { title: string; intro: string; items: MenuItem[] }[] = [
       { name: 'Matcha', price: '8,50', note: 'Keuze uit dawet of orgeade / foam +€1,-' },
     ],
   },
+];
+
+const ig = (id: string, kind = 'reel') => `https://www.instagram.com/bonkieskoek/${kind}/${id}/`;
+
+// "Nieuw bij Bonkieskoek" – taken from recent Instagram posts.
+export const news = [
+  {
+    title: 'De Original Box',
+    text: 'You asked, we listened! Drie geliefde klassiekers samen in één box: Naturel, Kaneel en Bojo. De perfecte combinatie van onze originele smaken.',
+    img: '/img/insta/original-box.jpg',
+    url: ig('DfXYrywMkBL'),
+  },
+  {
+    title: 'Loyalty Card',
+    text: 'Bij iedere bestelling in de winkel een stempel. Bij je 7e stempel 10% korting op je hele bestelling, bij je 10e een gratis cakepuntje of drankje naar keuze.',
+    img: '/img/insta/bestelkaart.jpg',
+    url: ig('DfsE0RmRvp5', 'p'),
+  },
+  {
+    title: 'Warme Cinnamon Bun Drink',
+    text: 'Cold days, warm drinks. Warme melk met de zoete, kruidige smaak van een cinnamon bun. Onze winter special, nu in de winkel.',
+    img: '/img/insta/cinnamon-drink.jpg',
+    url: ig('DgQIouGBFGd'),
+  },
+];
+
+export const instaFeed = [
+  { img: '/img/insta/opening.jpg', alt: 'Malik en Damian bij de opening van de winkel', url: ig('DZCYMPsMrmh') },
+  { img: '/img/insta/sprinkle-cake.jpg', alt: 'Een cake met sprinkles wordt aangesneden', url: ig('DgU17HsIvZZ') },
+  { img: '/img/insta/bojo.jpg', alt: 'Een stuk Bojo, cake gemaakt van cassave', url: ig('DgFM912oe3r') },
+  { img: '/img/insta/groovy-green.jpg', alt: 'Groovy Green Cake in de winkel', url: ig('DfjyHaasndK') },
+  { img: '/img/insta/cinnamon-drink.jpg', alt: 'Cinnamon Bun Drink wordt ingeschonken', url: ig('DgQIouGBFGd') },
+  { img: '/img/insta/winkel-deur.jpg', alt: 'De voordeur van de winkel aan de Vuurplaat', url: ig('DYwkVquMaNv') },
 ];

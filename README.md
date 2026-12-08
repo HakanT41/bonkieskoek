@@ -8,4 +8,4 @@ npm run dev     # http://localhost:4321
 npm run build   # static output in dist/
 ```
 
-Content lives in `src/data/site.ts`. Product images are still hotlinked from bonkieskoek.nl; move them into `public/` before launch.
+Content lives in `src/data/site.ts`. Images live in `public/img` (cakes from bonkieskoek.nl, `insta/` from instagram.com/bonkieskoek).
