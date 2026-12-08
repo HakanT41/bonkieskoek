@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
+import Icon from '../components/Icon.astro';
 
 interface Props { title?: string; description?: string; }
 const { title, description = `${site.name} – authentieke Surinaamse Eksi Kuku, huisgemaakte matcha en koffie in Rotterdam.` } = Astro.props;
@@ -27,7 +28,7 @@ const nav = [
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Oswald:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div class="announce">{site.announcement}</div>
+    <div class="announce"><span class="long">{site.announcement}</span><span class="short">{site.announcementShort}</span></div>
     <header class="header">
       <div class="wrap header-inner">
         <nav class="nav nav-left">
@@ -45,7 +46,7 @@ const nav = [
             <span class="badge" data-cart-count hidden>0</span>
           </a>
           <details class="mobile-nav">
-            <summary aria-label="Menu openen">☰</summary>
+            <summary aria-label="Menu openen"><Icon name="menu" size={28} /></summary>
             <div class="mobile-panel">
               {nav.map((n) => <a href={n.href}>{n.label}</a>)}
               <a href="/winkelwagen">Winkelwagen</a>
@@ -95,6 +96,13 @@ const nav = [
       };
       update();
       window.addEventListener('cart:change', () => update(true));
+
+      // Close the mobile menu after tapping a link (also same-page anchors)
+      const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+      menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
+      document.addEventListener('click', (e) => {
+        if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
+      });
       window.addEventListener('storage', () => update());
     </script>
 
@@ -108,7 +116,8 @@ const nav = [
       .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 92px; }
       .nav { display: flex; gap: 34px; }
       .right { display: flex; justify-content: flex-end; align-items: center; gap: 30px; }
-      .cart { position: relative; color: var(--red); display: grid; place-items: center; }
+      .cart { position: relative; color: var(--red); display: grid; place-items: center; padding: 9px; margin: -9px; }
+      .announce .short { display: none; }
       .badge {
         position: absolute; top: -6px; right: -10px; min-width: 20px; height: 20px; border-radius: 999px; padding: 0 5px;
         background: var(--red); color: #fff; font: 600 .75rem/20px var(--body); text-align: center;
@@ -128,7 +137,16 @@ const nav = [
         .header-inner { grid-template-columns: 1fr auto; height: 76px; }
         .brand img { height: 60px; }
         .mobile-nav { display: block; }
+        .mobile-nav summary { padding: 6px 4px; }
         .right { gap: 20px; }
+        .announce .long { display: none; }
+        .announce .short { display: inline; }
+        .announce { font-size: .78rem; padding: 8px 12px; }
+        .footer-body { padding: 44px 0 24px; }
+        .footer-grid { gap: 28px; }
+        .footer a { display: inline-block; padding: 6px 0; }
+        .socials { gap: 20px; }
+        .hours li { padding: 2px 0; }
         .mobile-nav summary { list-style: none; font-size: 1.8rem; color: var(--red); cursor: pointer; }
         .mobile-nav summary::-webkit-details-marker { display: none; }
         .mobile-panel {

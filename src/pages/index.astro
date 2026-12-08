@@ -1,15 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import { site, cakes, cakeSizes, menu, news, instaFeed, google, xmas, loyalty, wishPost } from '../data/site';
 const heroSlides = ['Bonkieskoek Dubai Cake', 'Groovy Green Cake', 'Bojo', 'Snowman Cake'].map((n) => cakes.find((c) => c.name === n)!);
 const wishes = ['Fiadu', 'Ma zenakoekjes', 'Iets heel anders?'];
 const showXmas = new Date() < new Date('2026-12-27');
 const ticker = ["Oma's recept", '100% Halal', 'Vers gebakken', 'Eksi Kuku', 'Sinds 2021', 'Rotterdam-Zuid', 'Matcha & koffie', 'Bojo van cassave'];
 const facts = [
-  { icon: '👵🏾', title: "Oma's recept", text: 'Traditionele Surinaamse Eksi Kuku, gemaakt zoals zij dat altijd deed.' },
-  { icon: '☪️', title: '100% Halal', text: 'Alles op ons menu is 100% halal.' },
-  { icon: '⭐', title: `${google.rating} op Google`, text: `Gemiddeld ${google.rating} sterren uit ${google.count} reviews.` },
-  { icon: '📍', title: 'Eigen winkel', text: 'Kom proeven aan de Vuurplaat in Rotterdam-Zuid.' },
+  { icon: 'recipe', title: "Oma's recept", text: 'Traditionele Surinaamse Eksi Kuku, gemaakt zoals zij dat altijd deed.' },
+  { icon: 'halal', title: '100% Halal', text: 'Alles op ons menu is 100% halal.' },
+  { icon: 'star', title: `${google.rating} op Google`, text: `Gemiddeld ${google.rating} sterren uit ${google.count} reviews.` },
+  { icon: 'shop', title: 'Eigen winkel', text: 'Kom proeven aan de Vuurplaat in Rotterdam-Zuid.' },
 ];
 const steps = [
   { n: '1', title: 'Kies je cake', text: 'Naturel, kaneel, Bojo, Dubai of een van onze andere smaken.' },
@@ -56,7 +57,7 @@ const steps = [
   <div class="wrap facts">
     {facts.map((f) => (
       <div class="fact">
-        <span class="fact-icon">{f.icon}</span>
+        <span class="fact-icon"><Icon name={f.icon as any} size={34} /></span>
         <h3>{f.title}</h3>
         <p>{f.text}</p>
       </div>
@@ -206,7 +207,7 @@ const steps = [
         <span class="sc-sub">Loyalty Card</span>
         <span class="stamps">
           {Array.from({ length: 10 }, (_, i) => (
-            <span class:list={['stamp', { done: i < 4, seven: i === 6, ten: i === 9 }]}>{i === 6 ? '10%' : i === 9 ? '🎁' : i < 4 ? '✓' : i + 1}</span>
+            <span class:list={['stamp', { done: i < 4, seven: i === 6, ten: i === 9 }]}>{i === 6 ? '10%' : i === 9 ? <Icon name="gift" size={24} /> : i < 4 ? '✓' : i + 1}</span>
           ))}
         </span>
       </a>
@@ -433,7 +434,9 @@ const steps = [
   @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
   .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 56px 0 8px; text-align: center; }
-  .fact-icon { font-size: 2rem; display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--cream); border: 2px dashed var(--red); }
+  .fact-icon { color: var(--red); display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--paper); border: 2px dashed var(--red); }
+  .fact-icon :global(svg) { width: 58%; height: 58%; }
+  .stamp :global(svg) { color: var(--red); }
   .fact h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-weight: 500; font-size: 1.05rem; margin-top: 14px; }
   .fact p { color: var(--ink-soft); font-size: .95rem; margin: 4px auto 0; max-width: 230px; }
 
@@ -533,7 +536,65 @@ const steps = [
     .teaser-grid { grid-template-columns: 1fr 1fr; }
     .visit-card > div { padding: 32px 24px; }
   }
-  @media (max-width: 520px) { .teaser-grid, .review-grid { grid-template-columns: 1fr; } }
+  /* Phones: tighter, swipeable rows instead of tall stacks */
+  @media (max-width: 600px) {
+    .hero { margin-top: 12px; min-height: 0; }
+    .hero-copy { padding: 28px 20px 24px; }
+    .hero h1 { font-size: 3.6rem; }
+    .eyebrow.big { font-size: 1.15rem; }
+    .lead { font-size: 1rem; margin-bottom: 0; }
+    .cta { margin-top: 18px; gap: 10px; }
+    .cta .btn { flex: 1; text-align: center; padding: 13px 12px; }
+    .hero-img { height: 300px; }
+    .hero-label { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; padding: 7px 14px; }
+    .hero-label b { font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-dots { top: 14px; bottom: auto; right: 14px; }
+    .hero-dots button { width: 14px; height: 14px; }
+    .ticker { margin-top: 16px; padding: 10px 0; }
+    .ticker span { font-size: .95rem; padding: 0 14px; }
+    .ticker i { margin-left: 28px; }
+
+    .facts { grid-template-columns: 1fr 1fr; gap: 10px; padding: 24px 0 0; text-align: left; }
+    .fact { background: var(--cream); border-radius: 16px; padding: 14px; }
+    .fact-icon { width: 46px; height: 46px; border-width: 1.5px; }
+    .fact h3 { font-size: .9rem; margin-top: 8px; }
+    .fact p { font-size: .82rem; line-height: 1.4; max-width: none; }
+
+    .xmas { margin-top: 28px; padding: 28px 20px; gap: 20px; }
+    .countdown { padding: 16px; }
+    .cd-row span { font-size: 2.4rem; }
+
+    .explain { padding-top: 16px; }
+    .story-inner { gap: 40px; }
+
+    /* swipe rows */
+    .news-grid, .review-grid {
+      display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%;
+      overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-right: -16px; padding-right: 16px;
+      scrollbar-width: none;
+    }
+    .news-grid::-webkit-scrollbar, .review-grid::-webkit-scrollbar { display: none; }
+    .news-card, .review { scroll-snap-align: start; }
+    .slider { grid-auto-columns: 78%; gap: 14px; margin-right: -16px; padding-right: 16px; }
+    .review { padding: 22px; }
+
+    .teaser-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .teaser-card { padding: 18px 16px; }
+    .teaser-card h3 { font-size: .95rem; }
+    .teaser-card p { font-size: .82rem; margin: 6px 0 8px; }
+    .teaser-card span { font-size: .85rem; }
+
+    .loyalty-inner { gap: 32px; }
+    .stampcard { transform: rotate(2deg); outline-width: 6px; }
+    .stamps { gap: 8px; }
+    .stamp { width: 40px; height: 40px; }
+    .wish-card { padding: 28px 20px; gap: 20px; }
+    .wish-tags { justify-content: flex-start; }
+    .visit-card > div { padding: 28px 20px; }
+    .visit-card img { min-height: 240px; max-height: 300px; }
+    .insta-grid { gap: 8px; }
+    .insta-grid img { border-radius: 10px; }
+  }
 </style>
 
 <script>

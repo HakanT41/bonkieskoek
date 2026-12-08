@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, ordering } from '../data/site';
+import Icon from '../components/Icon.astro';
 ---
 <Base title="Winkelwagen" description="Je winkelwagen bij Bonkieskoek.">
   <div class="wrap page">
@@ -20,7 +21,7 @@ import { site, ordering } from '../data/site';
       <form id="checkout" class="checkout" novalidate>
         <h2>Afrekenen</h2>
         <div class="sum"><span>Subtotaal</span><b id="total">€ 0,00</b></div>
-        <p class="pickup-note">📍 Afhalen in de winkel: {site.address}</p>
+        <p class="pickup-note"><Icon name="pin" size={20} /> Afhalen in de winkel: {site.address}</p>
 
         <div class="two">
           <label>Voornaam<input name="first" autocomplete="given-name" required /></label>
@@ -194,7 +195,7 @@ import { site, ordering } from '../data/site';
   .checkout { background: var(--cream); border-radius: var(--radius); padding: 28px; display: grid; gap: 14px; position: sticky; top: 110px; }
   .checkout h2 { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-weight: 500; }
   .sum { display: flex; justify-content: space-between; font-size: 1.2rem; border-bottom: 2px solid var(--red); padding-bottom: 10px; }
-  .pickup-note { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+  .pickup-note { display: flex; gap: 8px; align-items: center; color: var(--red) !important; margin: 0; color: var(--ink-soft); font-size: .93rem; }
   label { display: grid; gap: 4px; font-weight: 600; font-size: .95rem; }
   label small { font-weight: 400; color: var(--ink-soft); }
   .opt { font-weight: 400; color: var(--ink-soft); }

@@ -4,6 +4,7 @@ export const site = {
   name: 'Bonkieskoek',
   tagline: 'voor als je een keer iets anders zoekt',
   announcement: 'Kerstbestellingen zijn geopend! Bestel uiterlijk 10 december voor 24, 25 of 26 december. Vol = vol!',
+  announcementShort: 'Kerst: bestel vóór 10 december · vol = vol!',
   logo: '/img/logo.png',
   shopUrl: '/shop',
   email: 'info@bonkieskoek.nl',
