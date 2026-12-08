@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import OpenSign from '../components/OpenSign.astro';
 import WeekHours from '../components/WeekHours.astro';
 import { site, cakes, cakeSizes, menu, news, instaFeed, google, xmas, loyalty, wishPost, homeText as home } from '../data/site';
 const marked = cakes.filter((c) => c.heroSlide);
@@ -39,7 +38,6 @@ const steps = [
         </div>
       </div>
       <div class="hero-img" data-slider>
-        <OpenSign class="hero-sign" />
         {heroSlides.map((c, i) => (
           <a class:list={['hero-slide', { on: i === 0 }]} href={c.url} aria-hidden={i !== 0 ? 'true' : undefined} tabindex={i !== 0 ? -1 : undefined}>
             <img src={c.img} alt={c.name} loading={i === 0 ? 'eager' : 'lazy'} />
@@ -320,8 +318,6 @@ const steps = [
     padding: 0; overflow: hidden; min-height: 520px;
   }
   .hero-copy { padding: 56px 48px 56px 64px; }
-  /* open/closed sign hangs from the top edge of the photo, like a sign in the shop window */
-  .hero-img > :global(.hero-sign) { position: absolute; top: 4px; left: 28px; z-index: 3; }
   .hero h1 { font-size: clamp(4rem, 10vw, 7.5rem); margin: 4px 0 6px; transform: rotate(-3deg); transform-origin: left; }
   .eyebrow.big { font-size: 1.5rem; }
   .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 420px; }
@@ -554,7 +550,6 @@ const steps = [
     .hero-label { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; padding: 7px 14px; }
     .hero-label b { font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hero-dots { top: 14px; bottom: auto; right: 14px; }
-    .hero-img > :global(.hero-sign) { left: 12px; top: 2px; transform: scale(.86); transform-origin: 50% 0; }
     .hero-dots button { width: 14px; height: 14px; }
     .ticker { margin-top: 16px; padding: 10px 0; }
     .ticker span { font-size: .95rem; padding: 0 14px; }

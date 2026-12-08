@@ -32,11 +32,6 @@ export function openStatus() {
 
 export function paintOpenStatus() {
   const st = openStatus();
-  document.querySelectorAll<HTMLElement>('[data-open-sign]').forEach((el) => {
-    el.dataset.state = st.open ? 'open' : 'closed';
-    el.querySelector('[data-open-label]')!.textContent = st.label;
-    el.querySelector('[data-open-sub]')!.textContent = st.sub;
-  });
   document.querySelectorAll<HTMLElement>('[data-day]').forEach((li) =>
     li.classList.toggle('today', Number(li.dataset.day) === st.day),
   );
