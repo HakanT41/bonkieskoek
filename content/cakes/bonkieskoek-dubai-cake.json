@@ -1,0 +1,25 @@
+{
+  "name": "Bonkieskoek Dubai Cake",
+  "order": 3,
+  "available": true,
+  "heroSlide": true,
+  "tag": "Favoriet",
+  "image": "/img/cakes/cake-672.jpg",
+  "desc": "Knapperige pistachebodem, crunchy chocolade en een top van pistache en witte chocoladedrizzels.",
+  "about": "De Dubai Cake Van Bonkieskoek is een luxe en verfijnde taart die perfect is voor speciale gelegenheden. Deze cake combineert een knapperige pistachebodem met een luchtige crunchy cakevulling, omhuld door een laag romige crunchy chocolade. De top is afgewerkt met fijngemalen pistachenoten en gedecoreerd met witte chocoladedrizzels.",
+  "storage": "Bewaren in diepvries. Na ontdooien is de cake vier dagen houdbaar in of buiten de koeling",
+  "sizes": [
+    {
+      "label": "Klein",
+      "detail": "30 cm · 26 stukjes",
+      "price": 55
+    },
+    {
+      "label": "Groot",
+      "detail": "35 cm · 36 stukjes",
+      "price": 60
+    }
+  ],
+  "sliceOption": false,
+  "sprinklesOption": false
+}

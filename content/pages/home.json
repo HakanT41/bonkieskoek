@@ -1,0 +1,89 @@
+{
+  "heroEyebrow": "Welkom bij",
+  "heroTitle": "Bonkieskoek",
+  "heroSubtitle": "Authentieke Eksi Kuku",
+  "heroText": "Oma's traditionele Surinaamse recept, voor als je een keer iets anders zoekt.",
+  "storyTitle": "Waar traditie en gezelligheid samenkomen",
+  "storyText": "Het begon allemaal begin 2021, toen wij het traditionele recept voor oma's Eksi Kuku ontvingen. Een authentieke Surinaamse lekkernij, gemaakt zoals zij dat altijd deed. Wat begon met het bakken van Eksi Kuku's, is inmiddels uitgegroeid tot veel meer dan dat.\n\nAchter Bonkieskoek staan **Malik Bakboord** en **Damian Mollis**. Malik is de bakker: naast de traditionele naturel en kaneel koek bedacht hij alle andere smaken. Damian zorgt dat zakelijk alles klopt. Hun missie? Eksi Kuku net zo bekend maken als appeltaart of red velvet.\n\nOp 30 mei 2026 openden we onze eerste eigen winkel aan de Vuurplaat in Rotterdam. Naast onze cakes maken we daar huisgemaakte matcha's, koffie en andere lekkernijen. Of je nu iets zoekt voor een speciale gelegenheid, een feestje of gewoon jezelf wilt verwennen: er is altijd wel iets lekkers te vinden.",
+  "storyPhoto": "/img/photos/oprichters-aan-het-werk.jpg",
+  "storyPhotoAlt": "Malik en Damian, de oprichters van Bonkieskoek, aan het werk",
+  "visitPhoto": "/img/photos/genieten.jpg",
+  "visitPhotoAlt": "Een gast geniet van een punt cake",
+  "news": [
+    {
+      "title": "De Original Box",
+      "text": "You asked, we listened! Drie geliefde klassiekers samen in één box: Naturel, Kaneel en Bojo. De perfecte combinatie van onze originele smaken.",
+      "img": "/img/photos/original-box.jpg",
+      "url": "https://www.instagram.com/bonkieskoek/reel/DfXYrywMkBL/"
+    },
+    {
+      "title": "Loyalty Card",
+      "text": "Bij iedere bestelling in de winkel een stempel. Bij je 7e stempel 10% korting op je hele bestelling, bij je 10e een gratis cakepuntje of drankje naar keuze.",
+      "img": "/img/insta/bestelkaart.jpg",
+      "url": "https://www.instagram.com/bonkieskoek/p/DfsE0RmRvp5/"
+    },
+    {
+      "title": "Warme Cinnamon Bun Drink",
+      "text": "Cold days, warm drinks. Warme melk met de zoete, kruidige smaak van een cinnamon bun. Onze winter special, nu in de winkel.",
+      "img": "/img/insta/cinnamon-drink.jpg",
+      "url": "https://www.instagram.com/bonkieskoek/reel/DgQIouGBFGd/"
+    }
+  ],
+  "instaFeed": [
+    {
+      "img": "/img/photos/punten.jpg",
+      "alt": "Punten cake in alle smaken, één wordt opgepakt",
+      "url": "https://www.instagram.com/bonkieskoek/"
+    },
+    {
+      "img": "/img/photos/aansnijden.jpg",
+      "alt": "Een naturel cake met sprinkles wordt aangesneden",
+      "url": "https://www.instagram.com/bonkieskoek/"
+    },
+    {
+      "img": "/img/photos/box-mix.jpg",
+      "alt": "Een cake box met verschillende smaken",
+      "url": "https://www.instagram.com/bonkieskoek/"
+    },
+    {
+      "img": "/img/photos/mixed-flavors.jpg",
+      "alt": "Mixed Flavors Cake van bovenaf",
+      "url": "https://www.instagram.com/bonkieskoek/"
+    },
+    {
+      "img": "/img/photos/box-chocolate.jpg",
+      "alt": "Een cake box met chocolate cake",
+      "url": "https://www.instagram.com/bonkieskoek/"
+    },
+    {
+      "img": "/img/photos/groovy-green.jpg",
+      "alt": "Een punt Groovy Green Cake",
+      "url": "https://www.instagram.com/bonkieskoek/"
+    }
+  ],
+  "google": {
+    "rating": "4,9",
+    "count": 39,
+    "url": "https://www.google.com/maps/place/Bonkieskoek/@51.9046793,4.503122,17z/data=!4m8!3m7!1s0x47c43535abc4e0af:0xcdf9a92c9d473f17!8m2!3d51.9046793!4d4.503122!9m1!1b1",
+    "reviews": [
+      {
+        "name": "Saida",
+        "text": "Superrrrrr lekkere, luchtige cake. … De Surinaamse stijl matcha is ook écht heerlijk."
+      },
+      {
+        "name": "Charissa L.",
+        "text": "Wat waren ze heerlijk luchtig! … alles smaakte nog ontzettend vers."
+      },
+      {
+        "name": "Steef H.",
+        "text": "Nice cake and coffee. New place in Zuid, would recommend. Super friendly staff too!!"
+      },
+      {
+        "name": "Muge",
+        "text": "… very fresh and tasty. The employee was also very welcoming."
+      }
+    ]
+  },
+  "loyaltyUrl": "https://www.instagram.com/bonkieskoek/p/DfsE0RmRvp5/",
+  "wishPost": "https://www.instagram.com/bonkieskoek/reel/DgpPD2IIdDx/"
+}

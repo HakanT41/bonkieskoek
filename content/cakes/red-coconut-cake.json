@@ -1,0 +1,25 @@
+{
+  "name": "Red Coconut Cake",
+  "order": 5,
+  "available": true,
+  "heroSlide": false,
+  "tag": "",
+  "image": "/img/cakes/cake-724.jpg",
+  "desc": "Voor kokosliefhebbers: monchou rondom en geraspte kokos bovenop én in het midden.",
+  "about": "Een cake voor kokos liefhebbers. Om de cake heen zit een verrukkelijke monchou laag. De top is bestrooid met geraspte kokos en kokos snippers. In het midden van deze cake vind je de monchou laag en gerapste kokos ook terug.",
+  "storage": "Bewaren in diepvries. Na ontdooien is de cake vier dagen houdbaar in de koeling",
+  "sizes": [
+    {
+      "label": "Klein",
+      "detail": "30 cm · 26 stukjes",
+      "price": 40
+    },
+    {
+      "label": "Groot",
+      "detail": "35 cm · 36 stukjes",
+      "price": 45
+    }
+  ],
+  "sliceOption": false,
+  "sprinklesOption": false
+}

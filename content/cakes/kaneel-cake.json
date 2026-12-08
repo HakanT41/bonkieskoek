@@ -1,0 +1,25 @@
+{
+  "name": "Kaneel Cake",
+  "order": 2,
+  "available": true,
+  "heroSlide": false,
+  "tag": "",
+  "image": "/img/cakes/cake-731.jpg",
+  "desc": "Niet weg te denken onder de Surinamers: luchtige cake met suikermuisjes en een vleugje kaneel.",
+  "about": "Onze Kaneel cake is niet weg te denken onder de Surinamers. Een luchtige cake met suikermuisjes en een vleugje kaneel. Heerlijke verwennerij!",
+  "storage": "Bewaren in diepvries. Na ontdooien is de cake vier dagen houdbaar buiten de koeling. Kwalitatief aan te raden buiten de koeling te bewaren i.v.m ijsspikkels. Laat dan ook de deksel van de taartdoos half open.",
+  "sizes": [
+    {
+      "label": "Klein",
+      "detail": "30 cm · 26 stukjes",
+      "price": 30
+    },
+    {
+      "label": "Groot",
+      "detail": "35 cm · 36 stukjes",
+      "price": 35
+    }
+  ],
+  "sliceOption": true,
+  "sprinklesOption": true
+}

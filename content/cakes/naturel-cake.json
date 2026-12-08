@@ -1,0 +1,25 @@
+{
+  "name": "Naturel Cake",
+  "image": "/img/cakes/cake-702.jpg",
+  "sizes": [
+    {
+      "label": "Klein",
+      "detail": "30 cm · 26 stukjes",
+      "price": 30
+    },
+    {
+      "label": "Groot",
+      "detail": "35 cm · 36 stukjes",
+      "price": 35
+    }
+  ],
+  "desc": "De cake waar het allemaal begon: luchtig en onweerstaanbaar lekker. Ideaal bij koffie of thee.",
+  "about": "De cake waar het allemaal begon! Onze naturel cake is luchtig van smaak en onweerstaanbaar lekker. Ideaal bij de koffie, thee of gewoon als verwenmoment tussendoor.",
+  "storage": "Bewaren in diepvries. Na ontdooien is de cake vier dagen houdbaar buiten de koeling. Kwalitatief aan te raden buiten de koeling te bewaren i.v.m ijsspikkels. Laat dan ook de deksel van de taartdoos half open.",
+  "available": true,
+  "heroSlide": false,
+  "order": 1,
+  "tag": "",
+  "sliceOption": true,
+  "sprinklesOption": true
+}

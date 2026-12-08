@@ -1,0 +1,25 @@
+{
+  "name": "Mango Cake",
+  "order": 7,
+  "available": true,
+  "heroSlide": false,
+  "tag": "",
+  "image": "/img/cakes/cake-663.jpg",
+  "desc": "Luchtige naturel cake met lagen romige mango-room. Tropisch, niet te zoet, vol van smaak.",
+  "about": "Ontdek onze Mango cake, gemaakt op basis van onze vertrouwde, luchtige naturel cake. Tussen de zachte cake-lagen vind je een romig mengsel van zachte room en mangopuree. De cake wordt afgemaakt met een frisse topping van dezelfde romige mango-roomcombinatie. Het resultaat? een smeuïge tropische traktatie die perfect in balans is. Niet te zoet, maar heerlijk vol van smaak.",
+  "storage": "Bewaren in diepvries. Na ontdooien is de cake vier dagen houdbaar in of buiten de koeling",
+  "sizes": [
+    {
+      "label": "Klein",
+      "detail": "30 cm · 26 stukjes",
+      "price": 30
+    },
+    {
+      "label": "Groot",
+      "detail": "35 cm · 36 stukjes",
+      "price": 35
+    }
+  ],
+  "sliceOption": false,
+  "sprinklesOption": false
+}

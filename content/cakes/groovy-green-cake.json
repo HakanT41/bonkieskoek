@@ -1,0 +1,25 @@
+{
+  "name": "Groovy Green Cake",
+  "order": 4,
+  "available": true,
+  "heroSlide": true,
+  "tag": "",
+  "image": "/img/cakes/cake-728.jpg",
+  "desc": "Voor pistacheliefhebbers: een monchou-laag met chocoladesnippers en pistachenoten.",
+  "about": "Een cake voor pistache liefhebbers. Deze cake is bedekt met een verrukkelijke monchou laag. De top is bestrooid met chocolade snippers en pistachenoten. In het midden van deze cake vind je de monchou laag en pistachenoten ook terug.",
+  "storage": "Bewaren in diepvries. Na ontdooien is de cake vier dagen houdbaar in de koeling",
+  "sizes": [
+    {
+      "label": "Klein",
+      "detail": "30 cm · 26 stukjes",
+      "price": 40
+    },
+    {
+      "label": "Groot",
+      "detail": "35 cm · 36 stukjes",
+      "price": 45
+    }
+  ],
+  "sliceOption": false,
+  "sprinklesOption": false
+}

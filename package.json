@@ -6,12 +6,17 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "tinacms dev -c \"astro dev\"",
+    "dev:site": "astro dev",
+    "build": "if [ -n \"$TINA_CLIENT_ID\" ]; then tinacms build; else echo 'TINA_CLIENT_ID not set: building without /admin' && rm -rf public/admin; fi && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.18.2"
+    "astro": "^5.18.2",
+    "tinacms": "^3.15.2"
+  },
+  "devDependencies": {
+    "@tinacms/cli": "^4.0.5"
   }
 }

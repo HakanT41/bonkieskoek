@@ -1,0 +1,158 @@
+{
+  "sections": [
+    {
+      "title": "Cakes",
+      "intro": "Fresh bakes, good coffee, made with love. Baked daily, enjoyed always.",
+      "items": [
+        {
+          "name": "Naturel cake",
+          "price": 5.5,
+          "note": ""
+        },
+        {
+          "name": "Kaneel cake",
+          "price": 5.5,
+          "note": ""
+        },
+        {
+          "name": "Mango cake",
+          "price": 6.5,
+          "note": ""
+        },
+        {
+          "name": "Snowman cake",
+          "price": 6.5,
+          "note": ""
+        },
+        {
+          "name": "Chocolate cake",
+          "price": 6.5,
+          "note": ""
+        },
+        {
+          "name": "Red coconut cake",
+          "price": 6.5,
+          "note": ""
+        },
+        {
+          "name": "Groovy green cake",
+          "price": 6.5,
+          "note": ""
+        },
+        {
+          "name": "Bojo cake",
+          "price": 7.5,
+          "note": ""
+        },
+        {
+          "name": "Dubai cake",
+          "price": 8,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Hot Drinks",
+      "intro": "Baked with love, served with coffee. Bij alle opties met melk is er keuze uit haver-, kokos-, vanille- of koemelk.",
+      "items": [
+        {
+          "name": "Espresso",
+          "price": 3,
+          "note": ""
+        },
+        {
+          "name": "Zwarte koffie",
+          "price": 3.5,
+          "note": ""
+        },
+        {
+          "name": "Cappuccino",
+          "price": 3.75,
+          "note": ""
+        },
+        {
+          "name": "Latte macchiato",
+          "price": 3.75,
+          "note": ""
+        },
+        {
+          "name": "Flat white",
+          "price": 4,
+          "note": ""
+        },
+        {
+          "name": "Thee",
+          "price": 3.5,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Cake Box",
+      "intro": "Homemade with love.",
+      "items": [
+        {
+          "name": "Classic",
+          "price": 12,
+          "note": ""
+        },
+        {
+          "name": "Choco",
+          "price": 13.5,
+          "note": ""
+        },
+        {
+          "name": "Love",
+          "price": 13.5,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Cold Drinks",
+      "intro": "Van frisdrank tot onze huisgemaakte matcha.",
+      "items": [
+        {
+          "name": "Chaudfontaine",
+          "price": 3.1,
+          "note": "Keuze uit blauw of rood"
+        },
+        {
+          "name": "Fuze Tea green",
+          "price": 3.1,
+          "note": ""
+        },
+        {
+          "name": "Fernandes",
+          "price": 3.1,
+          "note": "Keuze uit rood of groen"
+        },
+        {
+          "name": "Cola",
+          "price": 3.1,
+          "note": ""
+        },
+        {
+          "name": "Homemade dranken",
+          "price": 5.5,
+          "note": "Keuze uit gemberbier, dawet of orgeade"
+        },
+        {
+          "name": "IJskoffie",
+          "price": 6,
+          "note": "Keuze uit vanille, witte chocolade, karamel en orgeade"
+        },
+        {
+          "name": "Ube",
+          "price": 6.5,
+          "note": "Keuze uit dawet of orgeade / foam +€1,-"
+        },
+        {
+          "name": "Matcha",
+          "price": 8.5,
+          "note": "Keuze uit dawet of orgeade / foam +€1,-"
+        }
+      ]
+    }
+  ]
+}

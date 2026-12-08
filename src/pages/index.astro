@@ -3,10 +3,14 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import OpenSign from '../components/OpenSign.astro';
 import WeekHours from '../components/WeekHours.astro';
-import { site, cakes, cakeSizes, menu, news, instaFeed, google, xmas, loyalty, wishPost } from '../data/site';
-const heroSlides = ['Bonkieskoek Dubai Cake', 'Groovy Green Cake', 'Bojo', 'Snowman Cake'].map((n) => cakes.find((c) => c.name === n)!);
+import { site, cakes, cakeSizes, menu, news, instaFeed, google, xmas, loyalty, wishPost, homeText as home } from '../data/site';
+const marked = cakes.filter((c) => c.heroSlide);
+const heroSlides = (marked.length ? marked : cakes).slice(0, 6);
 const wishes = ['Fiadu', 'Ma zenakoekjes', 'Iets heel anders?'];
-const showXmas = new Date() < new Date('2026-12-27');
+const showXmas = xmas.show;
+// Story text: blank line = new paragraph, **text** = bold.
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const storyParas = home.storyText.split(/\n\s*\n/).map((p) => esc(p.trim()).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'));
 const ticker = ["Oma's recept", '100% Halal', 'Vers gebakken', 'Eksi Kuku', 'Sinds 2021', 'Rotterdam-Zuid', 'Matcha & koffie', 'Bojo van cassave'];
 const facts = [
   { icon: 'recipe', title: "Oma's recept", text: 'Traditionele Surinaamse Eksi Kuku, gemaakt zoals zij dat altijd deed.' },
@@ -26,10 +30,10 @@ const steps = [
     <section class="hero">
       <div class="hero-copy">
         <OpenSign class="hero-sign" />
-        <p class="eyebrow">Welkom bij</p>
-        <h1 class="script">Bonkieskoek</h1>
-        <p class="eyebrow big">Authentieke Eksi Kuku</p>
-        <p class="lead">Oma's traditionele Surinaamse recept, {site.tagline}.</p>
+        <p class="eyebrow">{home.heroEyebrow}</p>
+        <h1 class="script">{home.heroTitle}</h1>
+        <p class="eyebrow big">{home.heroSubtitle}</p>
+        <p class="lead">{home.heroText}</p>
         <div class="cta">
           <a class="btn" href={site.shopUrl}>Bestel online</a>
           <a class="btn ghost" href="/menu">Bekijk menu</a>
@@ -72,9 +76,9 @@ const steps = [
     <div class="wrap">
       <section class="xmas">
         <div>
-          <p class="eyebrow light">Kerstbestellingen zijn geopend</p>
-          <h2 class="script">Maak je feestdagen compleet</h2>
-          <p>Verras familie en vrienden met een Surinaamse cake van Bonkieskoek. Bestel uiterlijk <strong>10 december</strong> en haal je cake op <strong>{xmas.pickupDays}</strong>. Wees er op tijd bij, want vol = vol!</p>
+          <p class="eyebrow light">{xmas.eyebrow}</p>
+          <h2 class="script">{xmas.title}</h2>
+          <p>Verras familie en vrienden met een Surinaamse cake van Bonkieskoek. Bestel uiterlijk <strong>{xmas.deadlineText}</strong> en haal je cake op <strong>{xmas.pickupDays}</strong>. Wees er op tijd bij, want vol = vol!</p>
           <a class="btn light" href={site.shopUrl}>Bestel je kerstcake</a>
         </div>
         <div class="countdown" data-deadline={xmas.deadline}>
@@ -154,7 +158,7 @@ const steps = [
   <section class="story" id="verhaal">
     <div class="wrap story-inner">
       <div class="story-photo">
-        <img src="/img/photos/oprichters-aan-het-werk.jpg" alt="Malik en Damian, de oprichters van Bonkieskoek, aan het werk" loading="lazy" />
+        <img src={home.storyPhoto} alt={home.storyPhotoAlt} loading="lazy" />
         <div class="story-badge">
           <span class="eyebrow">Sinds</span>
           <span class="year">2021</span>
@@ -163,10 +167,8 @@ const steps = [
       </div>
       <div>
         <p class="eyebrow">Ons verhaal</p>
-        <h2 class="script">Waar traditie en gezelligheid samenkomen</h2>
-        <p>Het begon allemaal begin 2021, toen wij het traditionele recept voor oma's Eksi Kuku ontvingen. Een authentieke Surinaamse lekkernij, gemaakt zoals zij dat altijd deed. Wat begon met het bakken van Eksi Kuku's, is inmiddels uitgegroeid tot veel meer dan dat.</p>
-        <p>Achter Bonkieskoek staan <strong>Malik Bakboord</strong> en <strong>Damian Mollis</strong>. Malik is de bakker: naast de traditionele naturel en kaneel koek bedacht hij alle andere smaken. Damian zorgt dat zakelijk alles klopt. Hun missie? Eksi Kuku net zo bekend maken als appeltaart of red velvet.</p>
-        <p>Op 30 mei 2026 openden we onze eerste eigen winkel aan de Vuurplaat in Rotterdam. Naast onze cakes maken we daar huisgemaakte matcha's, koffie en andere lekkernijen. Of je nu iets zoekt voor een speciale gelegenheid, een feestje of gewoon jezelf wilt verwennen: er is altijd wel iets lekkers te vinden.</p>
+        <h2 class="script">{home.storyTitle}</h2>
+        {storyParas.map((p) => <p set:html={p} />)}
       </div>
     </div>
   </section>
@@ -287,7 +289,7 @@ const steps = [
           <a class="btn ghost" href="/contact">Contact</a>
         </div>
       </div>
-      <img class="visit-img" src="/img/photos/genieten.jpg" alt="Een gast geniet van een punt cake" loading="lazy" />
+      <img class="visit-img" src={home.visitPhoto} alt={home.visitPhotoAlt} loading="lazy" />
     </div>
   </section>
 

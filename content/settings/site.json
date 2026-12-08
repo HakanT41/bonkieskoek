@@ -1,0 +1,93 @@
+{
+  "name": "Bonkieskoek",
+  "tagline": "voor als je een keer iets anders zoekt",
+  "announcement": "Kerstbestellingen zijn geopend! Bestel uiterlijk 10 december voor 24, 25 of 26 december. Vol = vol!",
+  "announcementShort": "Kerst: bestel vóór 10 december · vol = vol!",
+  "email": "info@bonkieskoek.nl",
+  "phone": "0648809986",
+  "phoneDisplay": "06 4880 9986",
+  "whatsapp": "31648809986",
+  "address": "Vuurplaat 477, 3071AR Rotterdam",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Vuurplaat+477+3071AR+Rotterdam",
+  "instagramFollowers": "4.600+",
+  "socials": [
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/bonkieskoek/"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/Bonkieskoek/"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@bonkieskoek"
+    }
+  ],
+  "hours": {
+    "zondag": {
+      "open": true,
+      "from": "12:00",
+      "to": "18:00"
+    },
+    "maandag": {
+      "open": false,
+      "from": "",
+      "to": ""
+    },
+    "dinsdag": {
+      "open": false,
+      "from": "",
+      "to": ""
+    },
+    "woensdag": {
+      "open": true,
+      "from": "10:00",
+      "to": "19:00"
+    },
+    "donderdag": {
+      "open": true,
+      "from": "10:00",
+      "to": "19:00"
+    },
+    "vrijdag": {
+      "open": true,
+      "from": "10:00",
+      "to": "19:00"
+    },
+    "zaterdag": {
+      "open": true,
+      "from": "10:00",
+      "to": "19:00"
+    }
+  },
+  "colors": {
+    "red": "#c4381b",
+    "redDark": "#9e2a12",
+    "cream": "#fbf3e4",
+    "creamDeep": "#f3e4c8",
+    "paper": "#fffaf1",
+    "ink": "#2b1d14",
+    "inkSoft": "#5b4a3e"
+  },
+  "christmas": {
+    "show": true,
+    "until": "2026-12-26T23:00:00.000Z",
+    "deadline": "2026-12-10T22:59:00.000Z",
+    "deadlineText": "10 december",
+    "pickupDays": "24, 25 of 26 december",
+    "eyebrow": "Kerstbestellingen zijn geopend",
+    "title": "Maak je feestdagen compleet"
+  },
+  "ordering": {
+    "minDaysAhead": 2,
+    "closedDates": [
+      "2027-01-01"
+    ],
+    "pickupFrom": "11:00",
+    "pickupTo": "19:00",
+    "pickupSundayFrom": "12:00",
+    "pickupSundayTo": "18:00",
+    "slotMinutes": 15
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Snowman Cake",
+  "order": 8,
+  "available": true,
+  "heroSlide": true,
+  "tag": "Feestdagen",
+  "image": "/img/cakes/cake-650.jpg",
+  "desc": "Knapperige chocoladecrunch, een top van witte chocolade en Oreo-kruimels.",
+  "about": "De knapperige chocoladecrunch laag om deze cake is om van te genieten. De top is bedekt met witte chocolade en bestrooit met heerlijke Oreo kruimels. Een cake voor elke chocoholic.",
+  "storage": "Bewaren in diepvries. Na ontdooien is de cake vier dagen houdbaar in of buiten de koeling",
+  "sizes": [
+    {
+      "label": "Klein",
+      "detail": "30 cm · 26 stukjes",
+      "price": 35
+    },
+    {
+      "label": "Groot",
+      "detail": "35 cm · 36 stukjes",
+      "price": 40
+    }
+  ],
+  "sliceOption": true,
+  "sprinklesOption": false
+}

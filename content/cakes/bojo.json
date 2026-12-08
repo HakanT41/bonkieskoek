@@ -1,0 +1,25 @@
+{
+  "name": "Bojo",
+  "order": 10,
+  "available": true,
+  "heroSlide": true,
+  "tag": "Glutenvrij",
+  "image": "/img/cakes/cake-734.jpg",
+  "desc": "Smeuïge Surinaamse cake van geraspte cassave en kokosmelk, met een krokante bovenkant.",
+  "about": "Een onweerstaanbare Surinaamse lekkernij die traditie en tropische smaken samenbrengt. Deze smeuïge cake is gemaakt van geraspte cassave en romige kokosmelk. De bojo heeft een zachte, licht plakkerige textuur en een krokante bovenkant. Onze bojo is glutenvrij en bevat geen tarwebloem, waardoor het een heerlijke keuze is voor liefhebbers van authentieke, ambachtelijke baksels. Perfect voor bij de koffie, als dessert of om te delen tijdens feestelijke gelegenheden.",
+  "storage": "Koel en droog bewaren. Binnen 3 dagen consumeren voor optimale versheid.",
+  "sizes": [
+    {
+      "label": "Klein",
+      "detail": "30 cm",
+      "price": 40
+    },
+    {
+      "label": "Groot",
+      "detail": "35 cm",
+      "price": 45
+    }
+  ],
+  "sliceOption": false,
+  "sprinklesOption": false
+}

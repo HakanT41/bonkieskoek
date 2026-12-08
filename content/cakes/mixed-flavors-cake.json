@@ -1,0 +1,20 @@
+{
+  "name": "Mixed Flavors Cake",
+  "order": 6,
+  "available": true,
+  "heroSlide": false,
+  "tag": "",
+  "image": "/img/cakes/cake-719.jpg",
+  "desc": "Kun je niet kiezen? ¼ Naturel, ¼ Kaneel, ¼ Snowman en ¼ Groovy Green.",
+  "about": "Vind jij het lastig om een keuze te maken? Don’t worry! Deze heerlijke cake is een combinatie van vier smaken uit ons assortiment. De cake bestaat uit ¼ Naturel, ¼ Kaneel, ¼ Snowman & ¼ Groovy Green.",
+  "storage": "Bewaren in diepvries. Na ontdooien is de cake vier dagen houdbaar buiten de koeling. Kwalitatief aan te raden buiten de koeling te bewaren i.v.m ijsspikkels. Laat dan ook de deksel van de taartdoos half open.",
+  "sizes": [
+    {
+      "label": "Groot",
+      "detail": "35 cm",
+      "price": 40
+    }
+  ],
+  "sliceOption": false,
+  "sprinklesOption": false
+}

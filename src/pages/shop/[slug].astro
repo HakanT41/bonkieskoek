@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { cakes } from '../../data/site';
-import text from '../../data/product-text.json';
 
 export function getStaticPaths() {
   return cakes.map((c) => ({ params: { slug: c.slug } }));
@@ -9,7 +8,7 @@ export function getStaticPaths() {
 
 const { slug } = Astro.params;
 const cake = cakes.find((c) => c.slug === slug)!;
-const info = (text as Record<string, { about: string; storage: string }>)[cake.slug];
+const info = { about: cake.about || cake.desc, storage: cake.storage };
 const others = cakes.filter((c) => c.slug !== cake.slug).slice(0, 4);
 ---
 <Base title={cake.name} description={cake.desc}>

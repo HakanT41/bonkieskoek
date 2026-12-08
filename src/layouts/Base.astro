@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, colors } from '../data/site';
 import Icon from '../components/Icon.astro';
 import { whatsapp } from '../data/hours';
 
@@ -28,6 +28,7 @@ const nav = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Oswald:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet" />
+    <style is:inline set:html={`:root{--red:${colors.red};--red-dark:${colors.redDark};--cream:${colors.cream};--cream-deep:${colors.creamDeep};--paper:${colors.paper};--ink:${colors.ink};--ink-soft:${colors.inkSoft}}`}></style>
   </head>
   <body>
     <div class="announce"><span class="long">{site.announcement}</span><span class="short">{site.announcementShort}</span></div>
