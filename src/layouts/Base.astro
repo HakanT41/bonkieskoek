@@ -118,7 +118,8 @@ const nav = [
     <style>
       /* WhatsApp: a red scalloped seal with a cream bubble, label slides out on hover */
       .wa {
-        position: fixed; right: 20px; bottom: 20px; z-index: 30;
+        /* TEMP: raised above Netlify's "Powered by Netlify" preview badge; back to 20px at launch */
+        position: fixed; right: 20px; bottom: 76px; z-index: 30;
         display: flex; align-items: center; flex-direction: row-reverse; text-decoration: none;
         transition: bottom .25s;
       }
@@ -138,9 +139,9 @@ const nav = [
       .wa:hover .wa-seal, .wa:focus-visible .wa-seal { transform: rotate(-12deg) scale(1.06); }
       .wa:hover .wa-label, .wa:focus-visible .wa-label { opacity: 1; transform: none; }
       /* keep clear of the sticky buy bar on product pages */
-      :global(body:has(.sticky-buy.show)) .wa { bottom: 92px; }
+      :global(body:has(.sticky-buy.show)) .wa { bottom: 140px; }
       @media (max-width: 600px) {
-        .wa { right: 14px; bottom: 14px; }
+        .wa { right: 14px; bottom: 72px; }
         .wa-seal { width: 56px; height: 56px; }
         .wa-seal :global(svg) { width: 38px; height: 38px; padding: 5px; }
       }
