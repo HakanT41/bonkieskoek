@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, cakes, menu, news, instaFeed, google, xmas } from '../data/site';
-const hero = cakes.find((c) => c.name.includes('Dubai'))!;
+import { site, cakes, cakeSizes, menu, news, instaFeed, google, xmas, loyalty, wishPost } from '../data/site';
+const heroSlides = ['Bonkieskoek Dubai Cake', 'Groovy Green Cake', 'Bojo', 'Snowman Cake'].map((n) => cakes.find((c) => c.name === n)!);
+const wishes = ['Fiadu', 'Ma zenakoekjes', 'Iets heel anders?'];
 const showXmas = new Date() < new Date('2026-12-27');
 const ticker = ["Oma's recept", '100% Halal', 'Vers gebakken', 'Eksi Kuku', 'Sinds 2021', 'Rotterdam-Zuid', 'Matcha & koffie', 'Bojo van cassave'];
 const facts = [
@@ -30,8 +31,16 @@ const steps = [
           <a class="btn ghost" href="/menu">Bekijk menu</a>
         </div>
       </div>
-      <div class="hero-img">
-        <img src={hero.img} alt={hero.name} loading="eager" />
+      <div class="hero-img" data-slider>
+        {heroSlides.map((c, i) => (
+          <a class:list={['hero-slide', { on: i === 0 }]} href={c.url} aria-hidden={i !== 0 ? 'true' : undefined} tabindex={i !== 0 ? -1 : undefined}>
+            <img src={c.img} alt={c.name} loading={i === 0 ? 'eager' : 'lazy'} />
+            <span class="hero-label"><b>{c.name}</b><small>{c.price}</small></span>
+          </a>
+        ))}
+        <div class="hero-dots" role="tablist" aria-label="Kies een cake">
+          {heroSlides.map((c, i) => <button type="button" aria-label={c.name} class:list={{ on: i === 0 }} data-i={i}></button>)}
+        </div>
       </div>
     </section>
   </div>
@@ -83,21 +92,31 @@ const steps = [
       <div class="section-title">
         <p class="eyebrow">Onze cakes</p>
         <span class="script">Aanbevolen</span>
-        <p>Hele cakes om te bestellen voor een feestje, een speciale gelegenheid of gewoon voor jezelf.</p>
+        <p>Hele cakes voor een feestje, een speciale gelegenheid of gewoon voor jezelf. {cakeSizes}.</p>
       </div>
-      <div class="grid">
-        {cakes.map((c) => (
-          <a class="card" href={c.url}>
-            <div class="card-img">
-              <img src={c.img} alt={c.name} loading="lazy" />
-              {c.tag && <span class="tag">{c.tag}</span>}
-            </div>
-            <h3>{c.name}</h3>
-            <p class="price">{c.price}</p>
-            <span class="card-cta">Bestellen →</span>
-          </a>
-        ))}
+      <div class="slider-wrap">
+        <button type="button" class="slide-btn prev" aria-label="Vorige cakes">‹</button>
+        <div class="slider" tabindex="0" aria-label="Onze cakes">
+          {cakes.map((c) => (
+            <a class="card" href={c.url}>
+              <div class="card-img">
+                <img src={c.img} alt={c.name} loading="lazy" />
+                {c.tag && <span class="tag">{c.tag}</span>}
+              </div>
+              <div class="card-body">
+                <h3>{c.name}</h3>
+                <p class="desc">{c.desc}</p>
+                <div class="card-foot">
+                  <span class="price">{c.price}</span>
+                  <span class="card-cta">Bestellen →</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+        <button type="button" class="slide-btn next" aria-label="Volgende cakes">›</button>
       </div>
+      <p class="center"><a class="btn ghost" href={site.shopUrl}>Alle cakes in de webshop</a></p>
     </div>
   </section>
 
@@ -169,6 +188,31 @@ const steps = [
     </div>
   </section>
 
+  <!-- LOYALTY -->
+  <section class="loyalty">
+    <div class="wrap loyalty-inner">
+      <div>
+        <p class="eyebrow light">A little thank you</p>
+        <h2 class="script">Spaar met de Loyalty Card</h2>
+        <p>Bij iedere bestelling in onze winkel krijg je een stempel. Een kleine beloning voor jullie grote liefde en support.</p>
+        <ul class="perks">
+          <li><b>7e stempel</b> 10% korting op je hele bestelling</li>
+          <li><b>10e stempel</b> gratis cakepuntje of drankje naar keuze</li>
+        </ul>
+        <p class="fine">Alleen geldig in onze fysieke winkel. Niet inwisselbaar voor contant geld of andere acties.</p>
+      </div>
+      <a class="stampcard" href={loyalty.url} target="_blank" rel="noopener" aria-label="Loyalty Card op Instagram">
+        <span class="sc-title script">Bonkieskoek</span>
+        <span class="sc-sub">Loyalty Card</span>
+        <span class="stamps">
+          {Array.from({ length: 10 }, (_, i) => (
+            <span class:list={['stamp', { done: i < 4, seven: i === 6, ten: i === 9 }]}>{i === 6 ? '10%' : i === 9 ? '🎁' : i < 4 ? '✓' : i + 1}</span>
+          ))}
+        </span>
+      </a>
+    </div>
+  </section>
+
   <!-- NEWS -->
   <section class="news">
     <div class="wrap">
@@ -188,6 +232,21 @@ const steps = [
           </a>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- WISH -->
+  <section class="wish">
+    <div class="wrap wish-card">
+      <div>
+        <p class="eyebrow">Jij mag het zeggen</p>
+        <h2 class="script">Welke lekkernij mis jij?</h2>
+        <p>Naast onze Eksi Kuku en Bojo willen we ons assortiment graag uitbreiden, en daar hebben we jouw hulp bij nodig. Laat je favoriet achter bij onze post: wie weet ligt hij sneller in onze vitrine dan je denkt.</p>
+        <a class="btn" href={wishPost} target="_blank" rel="noopener">Stem op Instagram</a>
+      </div>
+      <ul class="wish-tags">
+        {wishes.map((w) => <li><a href={wishPost} target="_blank" rel="noopener">{w}</a></li>)}
+      </ul>
     </div>
   </section>
 
@@ -261,10 +320,82 @@ const steps = [
   .eyebrow.big { font-size: 1.5rem; }
   .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 420px; }
   .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
-  .hero-img { height: 100%; }
-  .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-img { height: 100%; position: relative; min-height: 420px; }
+  .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+  .hero-slide.on { opacity: 1; }
+  .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-label {
+    position: absolute; left: 20px; bottom: 20px; background: var(--paper); border-radius: 999px;
+    padding: 8px 18px; display: flex; gap: 10px; align-items: baseline; box-shadow: 0 6px 20px #0002;
+  }
+  .hero-label b { font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--red); font-weight: 500; }
+  .hero-label small { color: var(--ink-soft); }
+  .hero-dots { position: absolute; right: 20px; bottom: 30px; display: flex; gap: 8px; }
+  .hero-dots button { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--paper); background: transparent; padding: 0; cursor: pointer; }
+  .hero-dots button.on { background: var(--paper); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px; }
+  .slider-wrap { position: relative; }
+  .slider {
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 24px) / 4); gap: 24px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px;
+  }
+  .slider::-webkit-scrollbar { display: none; }
+  .slider .card { scroll-snap-align: start; background: var(--cream); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; text-align: left; }
+  .slider .card-img { border-radius: 0; aspect-ratio: 4 / 4.2; }
+  .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .slider .card h3 { margin-top: 0; }
+  .desc { color: var(--ink-soft); font-size: .93rem; line-height: 1.45; margin: 6px 0 14px; flex: 1; }
+  .card-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .card-foot .price { margin: 0; font-weight: 600; color: var(--ink); }
+  .slide-btn {
+    position: absolute; top: 34%; z-index: 2; width: 48px; height: 48px; border-radius: 50%;
+    border: 2px solid var(--red); background: var(--paper); color: var(--red); font-size: 1.8rem; line-height: 1;
+    cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 14px #0001;
+  }
+  .slide-btn:hover { background: var(--red); color: #fff; }
+  .slide-btn.prev { left: -22px; }
+  .slide-btn.next { right: -22px; }
+  .slide-btn[disabled] { opacity: 0; pointer-events: none; }
+
+  .loyalty { background: var(--red); color: #fff; margin-top: 40px; }
+  .loyalty-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+  .loyalty h2 { color: #fff; font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 4px 0 12px; }
+  .perks { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 10px; }
+  .perks li { background: #ffffff1f; border-radius: 12px; padding: 12px 16px; }
+  .perks b { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; font-weight: 500; margin-right: 10px; color: #ffe1c7; }
+  .fine { font-size: .82rem; opacity: .8; }
+  .stampcard {
+    text-decoration: none; background: var(--paper); color: var(--ink); border-radius: 18px; padding: 28px;
+    display: grid; justify-items: center; gap: 4px; transform: rotate(3deg); box-shadow: 0 18px 40px #0003;
+    border: 3px dashed var(--red); outline: 10px solid var(--paper); transition: transform .3s;
+  }
+  .stampcard:hover { transform: rotate(0); }
+  .sc-title { font-size: 2.6rem; }
+  .sc-sub { font-family: var(--display); text-transform: uppercase; letter-spacing: .2em; font-size: .85rem; color: var(--ink-soft); margin-bottom: 14px; }
+  .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .stamp {
+    width: 52px; height: 52px; border-radius: 50%; border: 2px dashed var(--cream-deep); display: grid; place-items: center;
+    font-family: var(--display); color: var(--ink-soft); font-size: .95rem;
+  }
+  .stamp.done { background: var(--red); border: none; color: #fff; transform: rotate(-12deg); }
+  .stamp.seven, .stamp.ten { border: 2px solid var(--red); color: var(--red); font-weight: 600; }
+
+  .wish-card {
+    background: var(--cream); border-radius: var(--radius); padding: 48px 56px;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center;
+  }
+  .wish h2 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 4px 0 12px; }
+  .wish p { color: var(--ink-soft); }
+  .wish-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .wish-tags a {
+    display: inline-block; text-decoration: none; background: var(--paper); border: 2px solid var(--red); color: var(--red);
+    border-radius: 999px; padding: 12px 22px; font-family: var(--display); text-transform: uppercase; letter-spacing: .1em;
+    transition: background .2s, color .2s, transform .2s;
+  }
+  .wish-tags li:nth-child(odd) a { transform: rotate(-3deg); }
+  .wish-tags li:nth-child(even) a { transform: rotate(2deg); }
+  .wish-tags a:hover { background: var(--red); color: #fff; }
+
   .card { text-decoration: none; text-align: center; }
   .card-img { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--cream); aspect-ratio: 1; }
   .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
@@ -391,6 +522,13 @@ const steps = [
     .explain-grid { grid-template-columns: 1fr; gap: 24px; }
     .what, .how { padding: 32px 24px; }
     .review-grid { grid-template-columns: 1fr 1fr; }
+    .hero-img { min-height: 0; }
+    .slider { grid-auto-columns: 72%; }
+    .slide-btn { display: none; }
+    .loyalty-inner { grid-template-columns: 1fr; gap: 40px; }
+    .stampcard { justify-self: center; padding: 22px 18px; }
+    .stamp { width: 44px; height: 44px; font-size: .85rem; }
+    .wish-card { grid-template-columns: 1fr; padding: 36px 24px; }
     .insta-grid { grid-template-columns: repeat(3, 1fr); }
     .teaser-grid { grid-template-columns: 1fr 1fr; }
     .visit-card > div { padding: 32px 24px; }
@@ -399,6 +537,47 @@ const steps = [
 </style>
 
 <script>
+  // Hero rotation
+  const hero = document.querySelector<HTMLElement>('[data-slider]');
+  if (hero) {
+    const slides = [...hero.querySelectorAll<HTMLElement>('.hero-slide')];
+    const dots = [...hero.querySelectorAll<HTMLButtonElement>('.hero-dots button')];
+    let cur = 0;
+    const show = (n: number) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === cur;
+        s.classList.toggle('on', on);
+        on ? s.removeAttribute('aria-hidden') : s.setAttribute('aria-hidden', 'true');
+        s.tabIndex = on ? 0 : -1;
+      });
+      dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+    };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = reduce ? 0 : window.setInterval(() => show(cur + 1), 5000);
+    dots.forEach((d) => d.addEventListener('click', () => {
+      show(Number(d.dataset.i));
+      clearInterval(timer);
+      if (!reduce) timer = window.setInterval(() => show(cur + 1), 5000);
+    }));
+  }
+
+  // Cake slider arrows
+  const slider = document.querySelector<HTMLElement>('.slider');
+  if (slider) {
+    const prev = document.querySelector<HTMLButtonElement>('.slide-btn.prev')!;
+    const next = document.querySelector<HTMLButtonElement>('.slide-btn.next')!;
+    const step = () => (slider.querySelector<HTMLElement>('.card')?.offsetWidth ?? 300) + 24;
+    prev.addEventListener('click', () => slider.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
+    next.addEventListener('click', () => slider.scrollBy({ left: step() * 2, behavior: 'smooth' }));
+    const update = () => {
+      prev.disabled = slider.scrollLeft < 8;
+      next.disabled = slider.scrollLeft + slider.clientWidth > slider.scrollWidth - 8;
+    };
+    slider.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
   const el = document.querySelector<HTMLElement>('.countdown');
   if (el) {
     const end = new Date(el.dataset.deadline!).getTime();

@@ -27,17 +27,19 @@ export const site = {
 const img = (n: number) => `/img/cakes/cake-${n}.jpg`;
 const shop = (slug: string) => `https://www.bonkieskoek.nl/shop/eksi-kuku/${slug}/`;
 
+export const cakeSizes = 'Klein (30 cm, 26 stukjes) of groot (35 cm, 36 stukjes)';
+
 export const cakes = [
-  { name: 'Naturel Cake', price: '€ 30 – € 35', img: img(702), url: shop('naturel-cake') },
-  { name: 'Kaneel Cake', price: '€ 30 – € 35', img: img(731), url: shop('kaneel-cake') },
-  { name: 'Bonkieskoek Dubai Cake', price: '€ 55 – € 60', img: img(672), url: shop('bonkieskoek-dubai-cake'), tag: 'Favoriet' },
-  { name: 'Groovy Green Cake', price: '€ 40 – € 45', img: img(728), url: shop('groovy-green-cake') },
-  { name: 'Red Coconut Cake', price: '€ 40 – € 45', img: img(724), url: shop('red-coconut-cake') },
-  { name: 'Mixed Flavors Cake', price: '€ 40', img: img(719), url: shop('mixed-flavors-cake') },
-  { name: 'Mango Cake', price: '€ 30 – € 35', img: img(663), url: shop('mango-cake') },
-  { name: 'Snowman Cake', price: '€ 35 – € 40', img: img(650), url: shop('snowman-cake'), tag: 'Feestdagen' },
-  { name: 'Chocolate Cake', price: '€ 35 – € 40', img: img(644), url: shop('chocolate-cake') },
-  { name: 'Bojo', price: '€ 40 – € 45', img: img(734), url: shop('bojo'), tag: 'Van cassave' },
+  { name: 'Naturel Cake', desc: 'De cake waar het allemaal begon: luchtig en onweerstaanbaar lekker. Ideaal bij koffie of thee.', price: '€ 30 – € 35', img: img(702), url: shop('naturel-cake') },
+  { name: 'Kaneel Cake', desc: 'Niet weg te denken onder de Surinamers: luchtige cake met suikermuisjes en een vleugje kaneel.', price: '€ 30 – € 35', img: img(731), url: shop('kaneel-cake') },
+  { name: 'Bonkieskoek Dubai Cake', desc: 'Knapperige pistachebodem, crunchy chocolade en een top van pistache en witte chocoladedrizzels.', price: '€ 55 – € 60', img: img(672), url: shop('bonkieskoek-dubai-cake'), tag: 'Favoriet' },
+  { name: 'Groovy Green Cake', desc: 'Voor pistacheliefhebbers: een monchou-laag met chocoladesnippers en pistachenoten.', price: '€ 40 – € 45', img: img(728), url: shop('groovy-green-cake') },
+  { name: 'Red Coconut Cake', desc: 'Voor kokosliefhebbers: monchou rondom en geraspte kokos bovenop én in het midden.', price: '€ 40 – € 45', img: img(724), url: shop('red-coconut-cake') },
+  { name: 'Mixed Flavors Cake', desc: 'Kun je niet kiezen? ¼ Naturel, ¼ Kaneel, ¼ Snowman en ¼ Groovy Green.', price: '€ 40', img: img(719), url: shop('mixed-flavors-cake') },
+  { name: 'Mango Cake', desc: 'Luchtige naturel cake met lagen romige mango-room. Tropisch, niet te zoet, vol van smaak.', price: '€ 30 – € 35', img: img(663), url: shop('mango-cake') },
+  { name: 'Snowman Cake', desc: 'Knapperige chocoladecrunch, een top van witte chocolade en Oreo-kruimels.', price: '€ 35 – € 40', img: img(650), url: shop('snowman-cake'), tag: 'Feestdagen' },
+  { name: 'Chocolate Cake', desc: 'Voor elke chocoholic: chocoladecrunch rondom, melkchocolade en Oreo-kruimels bovenop.', price: '€ 35 – € 40', img: img(644), url: shop('chocolate-cake') },
+  { name: 'Bojo', desc: 'Smeuïge Surinaamse cake van geraspte cassave en kokosmelk, met een krokante bovenkant.', price: '€ 40 – € 45', img: img(734), url: shop('bojo'), tag: 'Glutenvrij' },
 ];
 
 export type MenuItem = { name: string; price: string; note?: string };
@@ -139,6 +141,9 @@ export const google = {
     { name: 'Muge', text: '… very fresh and tasty. The employee was also very welcoming.' },
   ],
 };
+
+export const loyalty = { url: 'https://www.instagram.com/bonkieskoek/p/DfsE0RmRvp5/' };
+export const wishPost = 'https://www.instagram.com/bonkieskoek/reel/DgpPD2IIdDx/';
 
 // Christmas orders (Instagram, 27 Nov 2026).
 export const xmas = {
