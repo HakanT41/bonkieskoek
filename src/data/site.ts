@@ -112,7 +112,7 @@ export const news = [
   {
     title: 'De Original Box',
     text: 'You asked, we listened! Drie geliefde klassiekers samen in één box: Naturel, Kaneel en Bojo. De perfecte combinatie van onze originele smaken.',
-    img: '/img/insta/original-box.jpg',
+    img: '/img/photos/original-box.jpg',
     url: ig('DfXYrywMkBL'),
   },
   {
@@ -129,13 +129,15 @@ export const news = [
   },
 ];
 
+// Professional photos from the Bonkieskoek photo shoot; the grid links to the Instagram profile.
+const igProfile = 'https://www.instagram.com/bonkieskoek/';
 export const instaFeed = [
-  { img: '/img/insta/opening.jpg', alt: 'Malik en Damian bij de opening van de winkel', url: ig('DZCYMPsMrmh') },
-  { img: '/img/insta/sprinkle-cake.jpg', alt: 'Een cake met sprinkles wordt aangesneden', url: ig('DgU17HsIvZZ') },
-  { img: '/img/insta/bojo.jpg', alt: 'Een stuk Bojo, cake gemaakt van cassave', url: ig('DgFM912oe3r') },
-  { img: '/img/insta/groovy-green.jpg', alt: 'Groovy Green Cake in de winkel', url: ig('DfjyHaasndK') },
-  { img: '/img/insta/cinnamon-drink.jpg', alt: 'Cinnamon Bun Drink wordt ingeschonken', url: ig('DgQIouGBFGd') },
-  { img: '/img/insta/winkel-deur.jpg', alt: 'De voordeur van de winkel aan de Vuurplaat', url: ig('DYwkVquMaNv') },
+  { img: '/img/photos/punten.jpg', alt: 'Punten cake in alle smaken, één wordt opgepakt', url: igProfile },
+  { img: '/img/photos/aansnijden.jpg', alt: 'Een naturel cake met sprinkles wordt aangesneden', url: igProfile },
+  { img: '/img/photos/box-mix.jpg', alt: 'Een cake box met verschillende smaken', url: igProfile },
+  { img: '/img/photos/mixed-flavors.jpg', alt: 'Mixed Flavors Cake van bovenaf', url: igProfile },
+  { img: '/img/photos/box-chocolate.jpg', alt: 'Een cake box met chocolate cake', url: igProfile },
+  { img: '/img/photos/groovy-green.jpg', alt: 'Een punt Groovy Green Cake', url: igProfile },
 ];
 
 // Public Google Maps listing (checked 8 Dec 2026). Short excerpts only, as written by the reviewer.
