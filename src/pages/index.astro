@@ -1,0 +1,182 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, cakes, menu } from '../data/site';
+const hero = cakes.find((c) => c.name.includes('Dubai'))!;
+---
+<Base>
+  <!-- HERO -->
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Welkom bij</p>
+        <h1 class="script">Bonkieskoek</h1>
+        <p class="eyebrow big">Authentieke Eksi Kuku</p>
+        <p class="lead">Oma's traditionele Surinaamse recept, {site.tagline}.</p>
+        <div class="cta">
+          <a class="btn" href={site.shopUrl}>Bestel online</a>
+          <a class="btn ghost" href="/menu">Bekijk menu</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src={hero.img} alt={hero.name} loading="eager" />
+      </div>
+    </section>
+  </div>
+
+  <!-- FEATURED -->
+  <section class="featured">
+    <div class="wrap">
+      <div class="section-title">
+        <p class="eyebrow">Onze cakes</p>
+        <span class="script">Aanbevolen</span>
+        <p>Hele cakes om te bestellen voor een feestje, een speciale gelegenheid of gewoon voor jezelf.</p>
+      </div>
+      <div class="grid">
+        {cakes.map((c) => (
+          <a class="card" href={c.url}>
+            <div class="card-img">
+              <img src={c.img} alt={c.name} loading="lazy" />
+              {c.tag && <span class="tag">{c.tag}</span>}
+            </div>
+            <h3>{c.name}</h3>
+            <p class="price">{c.price}</p>
+            <span class="card-cta">Bestellen →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="stripes" aria-hidden="true"></div>
+
+  <!-- STORY -->
+  <section class="story" id="verhaal">
+    <div class="wrap story-inner">
+      <div class="story-badge">
+        <span class="eyebrow">Sinds</span>
+        <span class="year">2021</span>
+        <span class="eyebrow">Rotterdam</span>
+      </div>
+      <div>
+        <p class="eyebrow">Ons verhaal</p>
+        <h2 class="script">Waar traditie en gezelligheid samenkomen</h2>
+        <p>Het begon allemaal begin 2021, toen wij het traditionele recept voor oma's Eksi Kuku ontvingen. Een authentieke Surinaamse lekkernij, gemaakt zoals zij dat altijd deed. Wat begon met het bakken van Eksi Kuku's, is inmiddels uitgegroeid tot veel meer dan dat.</p>
+        <p>Vandaag de dag bieden wij een gevarieerd assortiment aan met verschillende zoetigheden en drankjes. Naast onze Eksi Kuku's maken wij ook huisgemaakte matcha's en andere lekkernijen. Ook ben je welkom in onze zaak voor een goede kop koffie, thee of iets lekkers in een gezellige sfeer.</p>
+        <p>Of je nu iets zoekt voor een speciale gelegenheid, een feestje of gewoon jezelf wilt verwennen — er is altijd wel iets lekkers te vinden.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU TEASER -->
+  <section class="teaser">
+    <div class="wrap">
+      <div class="section-title">
+        <p class="eyebrow">In de zaak</p>
+        <span class="script">Ons menu</span>
+        <p>Van een plak cake en een cake box tot koffie, ijskoffie en matcha. Alles is 100% halal.</p>
+      </div>
+      <div class="teaser-grid">
+        {menu.map((m) => (
+          <a class="teaser-card" href={`/menu#${m.title.toLowerCase().replace(/\s+/g, '-')}`}>
+            <h3>{m.title}</h3>
+            <p>{m.items.slice(0, 3).map((i) => i.name).join(' · ')}…</p>
+            <span>vanaf € {m.items.map((i) => parseFloat(i.price.replace(',', '.'))).sort((a, b) => a - b)[0].toFixed(2).replace('.', ',')}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit">
+    <div class="wrap visit-card">
+      <div>
+        <p class="eyebrow">Kom langs</p>
+        <h2 class="script">Bezoek onze zaak</h2>
+        <p class="addr">{site.address}</p>
+        <ul class="hours">
+          {site.hours.map((h) => <li><span>{h.days}</span><span>{h.time}</span></li>)}
+        </ul>
+        <div class="cta">
+          <a class="btn" href={site.mapsUrl} target="_blank" rel="noopener">Route plannen</a>
+          <a class="btn ghost" href="/contact">Contact</a>
+        </div>
+      </div>
+      <img src={cakes[3].img} alt={cakes[3].name} loading="lazy" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    margin-top: 28px;
+    background: var(--cream);
+    border-radius: var(--radius);
+    display: grid; grid-template-columns: 1.1fr 1fr; align-items: center;
+    padding: 0; overflow: hidden; min-height: 520px;
+  }
+  .hero-copy { padding: 56px 48px 56px 64px; }
+  .hero h1 { font-size: clamp(4rem, 10vw, 7.5rem); margin: 4px 0 6px; transform: rotate(-3deg); transform-origin: left; }
+  .eyebrow.big { font-size: 1.5rem; }
+  .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 420px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+  .hero-img { height: 100%; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px; }
+  .card { text-decoration: none; text-align: center; }
+  .card-img { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--cream); aspect-ratio: 1; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .card:hover .card-img img { transform: scale(1.05); }
+  .tag {
+    position: absolute; top: 12px; left: 12px; background: var(--red); color: #fff;
+    font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; font-size: .75rem;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .card h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; font-weight: 500; font-size: 1.1rem; margin-top: 16px; }
+  .price { margin: 2px 0 6px; color: var(--ink-soft); }
+  .card-cta { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-size: .9rem; }
+
+  .story { background: var(--cream); }
+  .story-inner { display: grid; grid-template-columns: 260px 1fr; gap: 64px; align-items: center; max-width: 1000px; }
+  .story h2 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 6px 0 18px; }
+  .story p { color: var(--ink-soft); }
+  .story-badge {
+    width: 240px; height: 240px; border-radius: 50%; border: 3px dashed var(--red);
+    display: grid; place-content: center; text-align: center; background: var(--paper);
+    transform: rotate(-6deg);
+  }
+  .year { font-family: var(--script); color: var(--red); font-size: 4.5rem; line-height: 1; }
+
+  .teaser-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .teaser-card {
+    text-decoration: none; background: var(--cream); border-radius: var(--radius); padding: 28px;
+    border: 2px solid transparent; transition: border-color .2s, transform .2s;
+  }
+  .teaser-card:hover { border-color: var(--red); transform: translateY(-3px); }
+  .teaser-card h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-weight: 500; }
+  .teaser-card p { color: var(--ink-soft); font-size: .95rem; }
+  .teaser-card span { font-family: var(--display); letter-spacing: .06em; }
+
+  .visit-card {
+    background: var(--cream); border-radius: var(--radius); overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
+  }
+  .visit-card > div { padding: 56px; }
+  .visit-card img { width: 100%; height: 100%; object-fit: cover; min-height: 320px; }
+  .visit h2 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 6px 0 12px; }
+  .addr { font-size: 1.15rem; font-weight: 600; }
+  .hours { list-style: none; padding: 0; max-width: 280px; }
+  .hours li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--cream-deep); padding: 6px 0; }
+
+  @media (max-width: 900px) {
+    .hero, .visit-card { grid-template-columns: 1fr; }
+    .hero-copy { padding: 40px 24px; }
+    .hero-img { height: 320px; }
+    .story-inner { grid-template-columns: 1fr; gap: 32px; justify-items: center; }
+    .story-badge { width: 180px; height: 180px; }
+    .teaser-grid { grid-template-columns: 1fr 1fr; }
+    .visit-card > div { padding: 32px 24px; }
+  }
+  @media (max-width: 520px) { .teaser-grid { grid-template-columns: 1fr; } }
+</style>
