@@ -421,7 +421,7 @@ const steps = [
   .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
   .news-card { text-decoration: none; background: var(--cream); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s; }
   .news-card:hover { transform: translateY(-4px); }
-  .news-card img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; width: 100%; }
+  .news-card img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center; width: 100%; }
   .news-card div { padding: 24px 26px 28px; }
   .news-card h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--red); font-weight: 500; }
   .news-card p { color: var(--ink-soft); font-size: .97rem; }
@@ -477,10 +477,10 @@ const steps = [
 
   .insta { padding-top: 40px; }
   .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-  .insta-grid img { aspect-ratio: 9 / 14; object-fit: cover; object-position: top; border-radius: 14px; width: 100%; transition: opacity .2s; }
+  .insta-grid img { aspect-ratio: 1; object-fit: cover; object-position: center; border-radius: 14px; width: 100%; transition: opacity .2s; }
   .insta-grid a:hover img { opacity: .85; }
   .center { text-align: center; margin-top: 32px; }
-  .visit-img { object-position: top; }
+  .visit-img { object-position: 50% 62%; }
   .story h2 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 6px 0 18px; }
   .story p { color: var(--ink-soft); }
   .story-badge {
