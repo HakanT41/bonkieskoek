@@ -5,7 +5,7 @@ export const site = {
   tagline: 'voor als je een keer iets anders zoekt',
   announcement: 'Kerstbestellingen zijn geopend! Bestel uiterlijk 10 december voor 24, 25 of 26 december. Vol = vol!',
   logo: '/img/logo.png',
-  shopUrl: 'https://www.bonkieskoek.nl/shop/',
+  shopUrl: '/shop',
   email: 'info@bonkieskoek.nl',
   phone: '0648809986',
   phoneDisplay: '06 4880 9986',
@@ -25,21 +25,29 @@ export const site = {
 };
 
 const img = (n: number) => `/img/cakes/cake-${n}.jpg`;
-const shop = (slug: string) => `https://www.bonkieskoek.nl/shop/eksi-kuku/${slug}/`;
+const shop = (slug: string) => `/shop/${slug}`;
+
+export type Option = { key: string; label: string; choices: string[] };
+const sliced: Option = { key: 'snijoptie', label: 'Snijoptie', choices: ['Gesneden', 'Ongesneden'] };
+const sprinkles: Option = { key: 'suikermuisjes', label: 'Suikermuisjes', choices: ['Apart verpakt', 'Op de cake'] };
+const sizes = (small: number, large: number) => [
+  { label: 'Klein', detail: '30 cm · 26 stukjes', price: small },
+  { label: 'Groot', detail: '35 cm · 36 stukjes', price: large },
+];
 
 export const cakeSizes = 'Klein (30 cm, 26 stukjes) of groot (35 cm, 36 stukjes)';
 
-export const cakes = [
-  { name: 'Naturel Cake', desc: 'De cake waar het allemaal begon: luchtig en onweerstaanbaar lekker. Ideaal bij koffie of thee.', price: '€ 30 – € 35', img: img(702), url: shop('naturel-cake') },
-  { name: 'Kaneel Cake', desc: 'Niet weg te denken onder de Surinamers: luchtige cake met suikermuisjes en een vleugje kaneel.', price: '€ 30 – € 35', img: img(731), url: shop('kaneel-cake') },
-  { name: 'Bonkieskoek Dubai Cake', desc: 'Knapperige pistachebodem, crunchy chocolade en een top van pistache en witte chocoladedrizzels.', price: '€ 55 – € 60', img: img(672), url: shop('bonkieskoek-dubai-cake'), tag: 'Favoriet' },
-  { name: 'Groovy Green Cake', desc: 'Voor pistacheliefhebbers: een monchou-laag met chocoladesnippers en pistachenoten.', price: '€ 40 – € 45', img: img(728), url: shop('groovy-green-cake') },
-  { name: 'Red Coconut Cake', desc: 'Voor kokosliefhebbers: monchou rondom en geraspte kokos bovenop én in het midden.', price: '€ 40 – € 45', img: img(724), url: shop('red-coconut-cake') },
-  { name: 'Mixed Flavors Cake', desc: 'Kun je niet kiezen? ¼ Naturel, ¼ Kaneel, ¼ Snowman en ¼ Groovy Green.', price: '€ 40', img: img(719), url: shop('mixed-flavors-cake') },
-  { name: 'Mango Cake', desc: 'Luchtige naturel cake met lagen romige mango-room. Tropisch, niet te zoet, vol van smaak.', price: '€ 30 – € 35', img: img(663), url: shop('mango-cake') },
-  { name: 'Snowman Cake', desc: 'Knapperige chocoladecrunch, een top van witte chocolade en Oreo-kruimels.', price: '€ 35 – € 40', img: img(650), url: shop('snowman-cake'), tag: 'Feestdagen' },
-  { name: 'Chocolate Cake', desc: 'Voor elke chocoholic: chocoladecrunch rondom, melkchocolade en Oreo-kruimels bovenop.', price: '€ 35 – € 40', img: img(644), url: shop('chocolate-cake') },
-  { name: 'Bojo', desc: 'Smeuïge Surinaamse cake van geraspte cassave en kokosmelk, met een krokante bovenkant.', price: '€ 40 – € 45', img: img(734), url: shop('bojo'), tag: 'Glutenvrij' },
+export const cakes: { name: string; desc: string; price: string; img: string; slug: string; url: string; sizes: { label: string; detail: string; price: number }[]; options: Option[]; tag?: string }[] = [
+  { name: 'Naturel Cake', desc: 'De cake waar het allemaal begon: luchtig en onweerstaanbaar lekker. Ideaal bij koffie of thee.', price: '€ 30 – € 35', img: img(702), slug: 'naturel-cake', url: shop('naturel-cake'), sizes: sizes(30, 35), options: [sliced, sprinkles] },
+  { name: 'Kaneel Cake', desc: 'Niet weg te denken onder de Surinamers: luchtige cake met suikermuisjes en een vleugje kaneel.', price: '€ 30 – € 35', img: img(731), slug: 'kaneel-cake', url: shop('kaneel-cake'), sizes: sizes(30, 35), options: [sliced, sprinkles] },
+  { name: 'Bonkieskoek Dubai Cake', desc: 'Knapperige pistachebodem, crunchy chocolade en een top van pistache en witte chocoladedrizzels.', price: '€ 55 – € 60', img: img(672), slug: 'bonkieskoek-dubai-cake', url: shop('bonkieskoek-dubai-cake'), sizes: sizes(55, 60), options: [], tag: 'Favoriet' },
+  { name: 'Groovy Green Cake', desc: 'Voor pistacheliefhebbers: een monchou-laag met chocoladesnippers en pistachenoten.', price: '€ 40 – € 45', img: img(728), slug: 'groovy-green-cake', url: shop('groovy-green-cake'), sizes: sizes(40, 45), options: [] },
+  { name: 'Red Coconut Cake', desc: 'Voor kokosliefhebbers: monchou rondom en geraspte kokos bovenop én in het midden.', price: '€ 40 – € 45', img: img(724), slug: 'red-coconut-cake', url: shop('red-coconut-cake'), sizes: sizes(40, 45), options: [] },
+  { name: 'Mixed Flavors Cake', desc: 'Kun je niet kiezen? ¼ Naturel, ¼ Kaneel, ¼ Snowman en ¼ Groovy Green.', price: '€ 40', img: img(719), slug: 'mixed-flavors-cake', url: shop('mixed-flavors-cake'), sizes: [{ label: 'Groot', detail: '35 cm', price: 40 }], options: [] },
+  { name: 'Mango Cake', desc: 'Luchtige naturel cake met lagen romige mango-room. Tropisch, niet te zoet, vol van smaak.', price: '€ 30 – € 35', img: img(663), slug: 'mango-cake', url: shop('mango-cake'), sizes: sizes(30, 35), options: [] },
+  { name: 'Snowman Cake', desc: 'Knapperige chocoladecrunch, een top van witte chocolade en Oreo-kruimels.', price: '€ 35 – € 40', img: img(650), slug: 'snowman-cake', url: shop('snowman-cake'), sizes: sizes(35, 40), options: [sliced], tag: 'Feestdagen' },
+  { name: 'Chocolate Cake', desc: 'Voor elke chocoholic: chocoladecrunch rondom, melkchocolade en Oreo-kruimels bovenop.', price: '€ 35 – € 40', img: img(644), slug: 'chocolate-cake', url: shop('chocolate-cake'), sizes: sizes(35, 40), options: [sliced] },
+  { name: 'Bojo', desc: 'Smeuïge Surinaamse cake van geraspte cassave en kokosmelk, met een krokante bovenkant.', price: '€ 40 – € 45', img: img(734), slug: 'bojo', url: shop('bojo'), sizes: [{ label: 'Klein', detail: '30 cm', price: 40 }, { label: 'Groot', detail: '35 cm', price: 45 }], options: [], tag: 'Glutenvrij' },
 ];
 
 export type MenuItem = { name: string; price: string; note?: string };

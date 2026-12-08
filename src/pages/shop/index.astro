@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cakes, cakeSizes, site } from '../../data/site';
+const from = (c: (typeof cakes)[number]) => Math.min(...c.sizes.map((s) => s.price));
+---
+<Base title="Shop" description="Bestel je Eksi Kuku, Bojo of Dubai cake bij Bonkieskoek en haal hem op aan de Vuurplaat in Rotterdam.">
+  <section class="s-hero">
+    <div class="wrap">
+      <p class="eyebrow">Bestel online · afhalen in Rotterdam</p>
+      <h1 class="script">Shop</h1>
+      <p>Hele cakes, vers gebakken volgens oma's recept. {cakeSizes}. Je haalt je bestelling op in onze winkel aan de {site.address.split(',')[0]}.</p>
+    </div>
+  </section>
+  <div class="stripes" aria-hidden="true"></div>
+
+  <section>
+    <div class="wrap grid">
+      {cakes.map((c) => (
+        <a class="card" href={c.url}>
+          <div class="card-img">
+            <img src={c.img} alt={c.name} loading="lazy" />
+            {c.tag && <span class="tag">{c.tag}</span>}
+          </div>
+          <div class="card-body">
+            <h2>{c.name}</h2>
+            <p class="desc">{c.desc}</p>
+            <div class="foot">
+              <span class="price">{c.sizes.length > 1 ? 'vanaf ' : ''}€ {from(c)},-</span>
+              <span class="cta">Bekijken →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap info-grid">
+      <div><h3>Afhalen</h3><p>Bestellingen haal je op in onze winkel, {site.address}. Open wo – za 10.00 – 19.00 en zo 12.00 – 18.00.</p></div>
+      <div><h3>100% Halal</h3><p>Al onze cakes zijn 100% halal. De Bojo is bovendien glutenvrij.</p></div>
+      <div><h3>Vragen?</h3><p>Mail naar <a href={`mailto:${site.email}`}>{site.email}</a> of bel <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.</p></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .s-hero { background: var(--cream); text-align: center; padding: 64px 0 48px; }
+  .s-hero h1 { font-size: clamp(3.5rem, 9vw, 6rem); }
+  .s-hero p { color: var(--ink-soft); max-width: 600px; margin-inline: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px; }
+  .card { text-decoration: none; background: var(--cream); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s; }
+  .card:hover { transform: translateY(-4px); }
+  .card-img { position: relative; aspect-ratio: 1; overflow: hidden; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .card:hover .card-img img { transform: scale(1.05); }
+  .tag { position: absolute; top: 12px; left: 12px; background: var(--red); color: #fff; font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; padding: 4px 10px; border-radius: 999px; }
+  .card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+  h2 { font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; font-weight: 500; font-size: 1.15rem; }
+  .desc { color: var(--ink-soft); font-size: .93rem; line-height: 1.45; flex: 1; margin: 6px 0 14px; }
+  .foot { display: flex; justify-content: space-between; align-items: baseline; }
+  .price { font-weight: 700; }
+  .cta { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-size: .9rem; }
+  .info { padding-top: 0; }
+  .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 3px solid var(--red); padding-top: 32px; }
+  .info h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-weight: 500; }
+  .info p { color: var(--ink-soft); margin: 6px 0 0; }
+  @media (max-width: 820px) { .info-grid { grid-template-columns: 1fr; } }
+</style>

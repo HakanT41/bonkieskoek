@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Winkelwagen" description="Je winkelwagen bij Bonkieskoek.">
+  <div class="wrap page">
+    <h1 class="script">Winkelwagen</h1>
+
+    <div id="empty" class="empty" hidden>
+      <p>Je winkelwagen is nog leeg.</p>
+      <a class="btn" href="/shop">Naar de shop</a>
+    </div>
+
+    <div id="filled" class="layout" hidden>
+      <div>
+        <ul id="lines" class="lines"></ul>
+        <a class="back" href="/shop">← Verder winkelen</a>
+      </div>
+
+      <form id="checkout" class="checkout" novalidate>
+        <h2>Afrekenen</h2>
+        <div class="sum"><span>Subtotaal</span><b id="total">€ 0,00</b></div>
+        <p class="pickup-note">📍 Afhalen in de winkel: {site.address}</p>
+
+        <label>Naam<input name="name" autocomplete="name" required /></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required /></label>
+        <label>Telefoon<input name="phone" type="tel" autocomplete="tel" required /></label>
+        <label>Afhaaldag
+          <input name="date" type="date" required />
+          <small>We zijn open woensdag t/m zondag. Kies een dag minimaal 2 dagen vooruit.</small>
+        </label>
+        <label>Opmerking <span class="opt">(optioneel)</span><textarea name="note" rows="3"></textarea></label>
+        <p class="error" id="error" role="alert" hidden></p>
+
+        <button class="btn" type="submit">Bestelling plaatsen</button>
+        <p class="pay-note">Betalen via iDEAL wordt gekoppeld zodra het betaalaccount van Bonkieskoek klaar is.</p>
+      </form>
+    </div>
+
+    <div id="done" class="done" hidden>
+      <span class="script big">Bedankt!</span>
+      <p id="done-text"></p>
+      <ul id="done-lines" class="done-lines"></ul>
+      <p class="pay-note">Let op: dit is nog een testversie. De bestelling is niet echt verstuurd en er is niet betaald.</p>
+      <a class="btn" href="/">Terug naar home</a>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { getCart, setQty, clearCart, total, euro, type CartItem } from '../scripts/cart';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const optText = (i: CartItem) => [i.size, ...Object.values(i.options)].join(' · ');
+
+  function render() {
+    const items = getCart();
+    $('empty').hidden = items.length > 0;
+    $('filled').hidden = items.length === 0;
+    $('lines').innerHTML = items
+      .map(
+        (i) => `
+        <li>
+          <img src="${esc(i.img)}" alt="" />
+          <div class="l-info">
+            <a href="/shop/${esc(i.slug)}">${esc(i.name)}</a>
+            <small>${esc(optText(i))}</small>
+            <span class="l-price">${euro(i.price)}</span>
+          </div>
+          <div class="l-qty">
+            <button type="button" data-id="${esc(i.id)}" data-d="-1" aria-label="Minder">−</button>
+            <span>${i.qty}</span>
+            <button type="button" data-id="${esc(i.id)}" data-d="1" aria-label="Meer">+</button>
+          </div>
+          <b class="l-total">${euro(i.price * i.qty)}</b>
+        </li>`,
+      )
+      .join('');
+    $('total').textContent = euro(total(items));
+  }
+
+  $('lines').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-id]');
+    if (!b) return;
+    const item = getCart().find((i) => i.id === b.dataset.id);
+    if (item) setQty(item.id, item.qty + Number(b.dataset.d));
+  });
+  window.addEventListener('cart:change', render);
+
+  // Pickup date: earliest = 2 days from today
+  const dateInput = document.querySelector<HTMLInputElement>('input[name=date]')!;
+  const min = new Date();
+  min.setDate(min.getDate() + 2);
+  dateInput.min = min.toISOString().slice(0, 10);
+
+  const form = $('checkout') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const err = $('error');
+    const data = new FormData(form);
+    const missing = ['name', 'email', 'phone', 'date'].filter((k) => !String(data.get(k) || '').trim());
+    let msg = missing.length ? 'Vul alle verplichte velden in.' : '';
+    const email = String(data.get('email'));
+    if (!msg && !/^\S+@\S+\.\S+$/.test(email)) msg = 'Vul een geldig e-mailadres in.';
+    const date = new Date(String(data.get('date')) + 'T12:00');
+    if (!msg && date < new Date(dateInput.min + 'T00:00')) msg = 'Kies een afhaaldag minimaal 2 dagen vooruit.';
+    if (!msg && (date.getDay() === 1 || date.getDay() === 2)) msg = 'Op maandag en dinsdag zijn we gesloten. Kies een andere dag.';
+    err.textContent = msg;
+    err.hidden = !msg;
+    if (msg) return;
+
+    const items = getCart();
+    const day = date.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+    $('done-text').textContent = `${data.get('name')}, je bestelling van ${euro(total(items))} staat klaar op ${day} in onze winkel.`;
+    $('done-lines').innerHTML = items.map((i) => `<li>${i.qty}× ${esc(i.name)} <small>(${esc(optText(i))})</small></li>`).join('');
+    clearCart();
+    $('filled').hidden = true;
+    $('empty').hidden = true;
+    $('done').hidden = false;
+    window.removeEventListener('cart:change', render);
+    scrollTo(0, 0);
+  });
+
+  render();
+</script>
+
+<style>
+  .page { padding: 40px 0 80px; }
+  h1 { font-size: clamp(3rem, 8vw, 5rem); margin-bottom: 24px; }
+  .empty, .done { text-align: center; background: var(--cream); border-radius: var(--radius); padding: 56px 24px; }
+  .empty p { color: var(--ink-soft); font-size: 1.1rem; }
+  .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+  .lines { list-style: none; padding: 0; margin: 0; }
+  .lines :global(li) { display: grid; grid-template-columns: 84px 1fr auto auto; gap: 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--cream-deep); }
+  .lines :global(img) { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; }
+  .lines :global(.l-info) { display: grid; gap: 2px; }
+  .lines :global(.l-info a) { font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+  .lines :global(small) { color: var(--ink-soft); }
+  .lines :global(.l-price) { color: var(--ink-soft); font-size: .9rem; }
+  .lines :global(.l-qty) { display: flex; align-items: center; gap: 10px; border: 2px solid var(--cream-deep); border-radius: 999px; padding: 2px; }
+  .lines :global(.l-qty button) { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--cream); color: var(--red); font-size: 1.1rem; cursor: pointer; }
+  .lines :global(.l-total) { min-width: 80px; text-align: right; }
+  .back { display: inline-block; margin-top: 18px; color: var(--red); text-decoration: none; font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; }
+  .checkout { background: var(--cream); border-radius: var(--radius); padding: 28px; display: grid; gap: 14px; position: sticky; top: 110px; }
+  .checkout h2 { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-weight: 500; }
+  .sum { display: flex; justify-content: space-between; font-size: 1.2rem; border-bottom: 2px solid var(--red); padding-bottom: 10px; }
+  .pickup-note { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+  label { display: grid; gap: 4px; font-weight: 600; font-size: .95rem; }
+  label small { font-weight: 400; color: var(--ink-soft); }
+  .opt { font-weight: 400; color: var(--ink-soft); }
+  input, textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 2px solid var(--cream-deep); border-radius: 10px; background: var(--paper); color: var(--ink); }
+  input:focus, textarea:focus { outline: none; border-color: var(--red); }
+  .checkout .btn { cursor: pointer; font-size: 1rem; }
+  .error { background: #fbe3dc; color: var(--red-dark); border-radius: 10px; padding: 10px 12px; margin: 0; }
+  .pay-note { font-size: .82rem; color: var(--ink-soft); margin: 0; text-align: center; }
+  .big { font-size: 4rem; display: block; }
+  .done p { color: var(--ink-soft); }
+  .done-lines { list-style: none; padding: 0; margin: 16px 0 20px; }
+  .done .btn { margin-top: 16px; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .checkout { position: static; }
+    .lines :global(li) { grid-template-columns: 64px 1fr auto; }
+    .lines :global(img) { width: 64px; height: 64px; }
+    .lines :global(.l-total) { grid-column: 2 / -1; text-align: left; }
+  }
+</style>
