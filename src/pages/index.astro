@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import OpenSign from '../components/OpenSign.astro';
+import WeekHours from '../components/WeekHours.astro';
 import { site, cakes, cakeSizes, menu, news, instaFeed, google, xmas, loyalty, wishPost } from '../data/site';
 const heroSlides = ['Bonkieskoek Dubai Cake', 'Groovy Green Cake', 'Bojo', 'Snowman Cake'].map((n) => cakes.find((c) => c.name === n)!);
 const wishes = ['Fiadu', 'Ma zenakoekjes', 'Iets heel anders?'];
@@ -23,6 +25,7 @@ const steps = [
   <div class="wrap">
     <section class="hero">
       <div class="hero-copy">
+        <OpenSign class="hero-sign" />
         <p class="eyebrow">Welkom bij</p>
         <h1 class="script">Bonkieskoek</h1>
         <p class="eyebrow big">Authentieke Eksi Kuku</p>
@@ -278,9 +281,7 @@ const steps = [
         <p class="eyebrow">Kom langs</p>
         <h2 class="script">Bezoek onze zaak</h2>
         <p class="addr">{site.address}</p>
-        <ul class="hours">
-          {site.hours.map((h) => <li><span>{h.days}</span><span>{h.time}</span></li>)}
-        </ul>
+        <WeekHours />
         <div class="cta">
           <a class="btn" href={site.mapsUrl} target="_blank" rel="noopener">Route plannen</a>
           <a class="btn ghost" href="/contact">Contact</a>
@@ -317,6 +318,7 @@ const steps = [
     padding: 0; overflow: hidden; min-height: 520px;
   }
   .hero-copy { padding: 56px 48px 56px 64px; }
+  .hero-sign { margin: -56px 0 26px; }
   .hero h1 { font-size: clamp(4rem, 10vw, 7.5rem); margin: 4px 0 6px; transform: rotate(-3deg); transform-origin: left; }
   .eyebrow.big { font-size: 1.5rem; }
   .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 420px; }

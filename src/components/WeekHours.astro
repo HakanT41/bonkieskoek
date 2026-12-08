@@ -1,0 +1,31 @@
+---
+// Opening hours for each day; the browser marks today (see scripts/open.ts).
+import { week } from '../data/hours';
+---
+<ul class="week">
+  {week.map((d) => (
+    <li data-day={d.day} class:list={{ closed: d.time === 'Gesloten' }}>
+      <span>{d.name}</span><span>{d.time}</span>
+    </li>
+  ))}
+</ul>
+
+<script>
+  import { paintOpenStatus } from '../scripts/open';
+  paintOpenStatus();
+</script>
+
+<style>
+  .week { list-style: none; padding: 0; margin: 0; max-width: 300px; }
+  .week li {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 6px 10px; margin: 0 -10px; border-bottom: 1px dashed var(--cream-deep);
+  }
+  .week li.closed { color: var(--ink-soft); }
+  .week li.today { background: var(--red); color: #fff; border-radius: 8px; border-bottom-color: transparent; font-weight: 700; }
+  .week li.today span:first-child::after {
+    content: 'vandaag'; font-family: var(--display); text-transform: uppercase; letter-spacing: .1em;
+    font-size: .68rem; font-weight: 500; background: var(--paper); color: var(--red);
+    border-radius: 999px; padding: 1px 7px; margin-left: 8px; vertical-align: 2px;
+  }
+</style>

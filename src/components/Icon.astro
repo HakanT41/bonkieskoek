@@ -1,7 +1,7 @@
 ---
 // Hand-drawn line icons in the Bonkieskoek style: 2px round strokes in currentColor
 // (brand red by default), with a soft cream fill where a shape needs body.
-interface Props { name: 'recipe' | 'halal' | 'star' | 'shop' | 'pin' | 'gift' | 'menu'; size?: number; class?: string }
+interface Props { name: 'recipe' | 'halal' | 'star' | 'shop' | 'pin' | 'gift' | 'menu' | 'chat'; size?: number; class?: string }
 const { name, size = 28, class: cls } = Astro.props;
 ---
 <svg class={cls} width={size} height={size} viewBox="0 0 32 32" fill="none" stroke="currentColor"
@@ -22,6 +22,14 @@ const { name, size = 28, class: cls } = Astro.props;
       <path d="M16 3.5l2.6 1.9 3.2-.2 1.3 2.9 2.9 1.3-.2 3.2 1.9 2.6-1.9 2.6.2 3.2-2.9 1.3-1.3 2.9-3.2-.2L16 28.5l-2.6-1.9-3.2.2-1.3-2.9-2.9-1.3.2-3.2L4.3 16l1.9-2.6L6 10.2l2.9-1.3 1.3-2.9 3.2.2L16 3.5Z" fill="var(--cream)" />
       <path d="M18.6 11.2a5.6 5.6 0 1 0 0 9.6 4.6 4.6 0 1 1 0-9.6Z" />
       <path d="m21.5 13.6.5 1.4 1.5.1-1.2.9.4 1.4-1.2-.8-1.2.8.4-1.4-1.2-.9 1.5-.1.5-1.4Z" stroke-width="1.2" fill="currentColor" />
+    </>
+  )}
+  {name === 'chat' && (
+    <>
+      {/* speech bubble with a cake slice: "app ons" */}
+      <path d="M16 4.5c6.6 0 12 4.4 12 9.8s-5.4 9.8-12 9.8c-1.4 0-2.8-.2-4-.6L6 26.5l1.6-5.3C5.4 19.4 4 17 4 14.3 4 8.9 9.4 4.5 16 4.5Z" fill="var(--cream)" />
+      <path d="M10.5 18.5h11l-11-6.5v6.5Z" />
+      <path d="M10.5 12c3.2-.4 7.6 2.4 11 6.5" stroke-dasharray="0.1 2.6" />
     </>
   )}
   {name === 'star' && (
